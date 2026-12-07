@@ -230,25 +230,40 @@ const currentSlug = slugOf(note);
     :global(html.show-both) .note-bodies.is-bilingual .note-flip { display: none; }
   }
 
-  /* ─── PROSE ─── */
+  /* ─── PROSE（2026-12-07 方案 B：与 Articles 统一无衬线 + 蓝字微箭头零划线）─── */
   .prose {
-    font-family: var(--serif);
+    font-family: var(--sans);
     font-size: var(--fs-lg);
-    line-height: var(--lh-prose);
+    line-height: var(--lh-relaxed-plus);
     color: var(--ink);
   }
-  .prose.cjk { font-family: var(--cjk-serif); }
+  .prose.cjk { font-family: var(--sans); }
 
   .prose :global(p) { margin: 0 0 var(--sp-18); }
-  .prose :global(strong) { color: var(--ink); font-weight: var(--fw-medium); }
+  .prose :global(strong) { color: var(--ink); font-weight: var(--fw-semibold); }
+  .prose.cjk :global(strong) { font-family: var(--sans); }
 
-  /* 藏 URL 的行内链接：加粗 + 强调色 + 发丝下划线，明确"可点" */
+  /* 藏 URL 的行内链接：柔和深蓝 + 零下划线 + 外链微箭头（悬停出淡下划线） */
   .prose :global(a) {
     color: var(--accent-front-ink);
-    border-bottom: var(--sp-hairline) solid var(--accent-front);
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-medium);
+    text-decoration: none;
+    border-bottom: none;
+    transition: color var(--dur-quick);
   }
-  .prose :global(a:hover) { border-bottom-color: var(--accent-front-ink); }
+  .prose :global(a[href^="http"])::after {
+    content: "↗";
+    font-size: 0.72em;
+    vertical-align: 0.15em;
+    margin-left: var(--sp-2);
+    opacity: 0.5;
+  }
+  .prose :global(a:hover) {
+    color: var(--accent-front);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, var(--accent-front) 45%, transparent);
+    text-underline-offset: var(--sp-3);
+  }
 
   .prose :global(em) {
     font-style: italic;
@@ -271,6 +286,9 @@ const currentSlug = slugOf(note);
     color: var(--ink-2);
     font-style: italic;
     margin: var(--sp-22) 0;
+  }
+  .prose.cjk :global(blockquote) {
+    font-style: normal;
   }
 
   /* ─── 截图配图：克制图框 + mono 图注 ─── */

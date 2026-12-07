@@ -403,41 +403,41 @@ const currentSlug = slugOf(article);
 
   }
 
-  /* ─── PROSE TYPOGRAPHY ─── */
+  /* ─── PROSE TYPOGRAPHY（2026-12-07 方案 B：现代无衬线 + 蓝字微箭头零划线 + 同族 600 加粗）─── */
   .prose {
-    font-family: var(--serif);
+    font-family: var(--sans);
     font-size: var(--fs-lg);
-    line-height: var(--lh-prose);
+    line-height: var(--lh-relaxed-plus);
     color: var(--ink);
   }
-  .prose.cjk { font-family: var(--cjk-serif); }
+  .prose.cjk { font-family: var(--sans); }
 
   .prose :global(h2) {
-    font-family: var(--serif);
-    font-size: var(--fs-3xl);
+    font-family: var(--sans);
+    font-size: var(--fs-2xl);
     margin: var(--sp-44) 0 var(--sp-18);
     color: var(--ink);
-    font-weight: var(--fw-medium);
+    font-weight: var(--fw-semibold);
     letter-spacing: -0.01em;
     line-height: var(--lh-condensed);
     text-wrap: balance;
   }
   .prose.cjk :global(h2) {
-    font-family: var(--cjk-serif);
-    color: var(--accent-front-ink);
+    font-family: var(--sans);
+    color: var(--ink);
   }
   .prose :global(h2:first-child) { margin-top: 0; }
 
   .prose :global(p) { margin: 0 0 var(--sp-18); }
-  .prose :global(strong) { color: var(--ink); font-weight: var(--fw-bold); }
-  .prose.cjk :global(strong) { font-family: var(--cjk-sans); }
+  .prose :global(strong) { color: var(--ink); font-weight: var(--fw-semibold); }
+  .prose.cjk :global(strong) { font-family: var(--sans); }
 
   .prose :global(em) {
     font-style: italic;
     color: var(--accent-back-ink);
     font-weight: var(--fw-light);
   }
-  /* CJK em：dotted underline 不用 italic（CLAUDE.md 不变量 7） */
+  /* CJK em：dotted underline 不用 italic（AGENTS.md 不变量 7） */
   .prose.cjk :global(em) {
     font-style: normal;
     color: inherit;
@@ -462,16 +462,33 @@ const currentSlug = slugOf(article);
 
   .prose :global(a) {
     color: var(--accent-front-ink);
-    border-bottom: var(--sp-hairline) solid var(--accent-front);
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-medium);
+    text-decoration: none;
+    border-bottom: none;
+    transition: color var(--dur-quick);
   }
-  .prose :global(a:hover) { border-bottom-color: var(--accent-front-ink); }
+  .prose :global(a[href^="http"])::after {
+    content: "↗";
+    font-size: 0.72em;
+    vertical-align: 0.15em;
+    margin-left: var(--sp-2);
+    opacity: 0.5;
+  }
+  .prose :global(a:hover) {
+    color: var(--accent-front);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, var(--accent-front) 45%, transparent);
+    text-underline-offset: var(--sp-3);
+  }
   .prose :global(blockquote) {
     border-left: 2px solid var(--accent-back);
     padding-left: var(--sp-18);
     color: var(--ink-2);
     font-style: italic;
     margin: var(--sp-22) 0;
+  }
+  .prose.cjk :global(blockquote) {
+    font-style: normal;
   }
   .prose :global(code) {
     font-family: var(--mono);

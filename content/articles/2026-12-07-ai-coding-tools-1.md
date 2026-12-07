@@ -19,25 +19,25 @@ draft: false
 
 ## 1. LLM（大语言模型）选择
 
-挑 AI 工具的第一步，其实是先选底层的 **LLM（大语言模型）**——你可以把它理解成 AI 的「大脑」，决定了它够不够聪明、听不听得懂人话。
+挑 AI 工具的第一步，其实是先选底层的 LLM（大语言模型）——你可以把它理解成 AI 的「大脑」，决定了它够不够聪明、听不听得懂人话。
 
 国外御三家最近表现都很不错，不要相信网上一些传言，自己试试上手就知道了——[Gemini](https://gemini.google.com)、[GPT](https://chatgpt.com)、[Claude](https://claude.ai)，如果能够优先订阅到这三家，优先用这三家就好。
 
-国内的话，我平时用得不多，按照我的使用体感，主推 [DeepSeek](https://chat.deepseek.com) 和 [GLM](https://chatglm.cn)（想接 API 也可以看 [智谱开放平台](https://open.bigmodel.cn)），这两家当时用起来，还是给我带了点小惊喜的。
+国内的话，我平时用得不多，按照我的使用体感，主推 [DeepSeek](https://chat.deepseek.com) 和 [GLM](https://chatglm.cn)（想接 API 也可以看 [DeepSeek 开放平台](https://platform.deepseek.com) 和 [智谱开放平台](https://open.bigmodel.cn)），这两家当时用起来，还是给我带了点小惊喜的。
 
-我个人目前只订阅了国外御三家，日常的主操作，基本上是 [Claude Code](https://claude.com/product/claude-code)（简称 **cc**）主控，由 cc 去调用其他两家的 agent——比如说 Gemini 和 GPT，我都可以让 cc 调用 [Antigravity](https://antigravity.google)（简称 **agy**）和 [Codex](https://openai.com/codex/) 去执行任务。
+我个人目前只订阅了国外御三家，日常的主操作，基本上是 [Claude Code](https://claude.com/product/claude-code)（简称 cc）主控，由 cc 去调用其他两家的 agent——比如说 Gemini 和 GPT，我都可以让 cc 调用 [Antigravity](https://antigravity.google)（简称 agy）和 [Codex](https://openai.com/codex/) 去执行任务。
 
 （不过刚开始玩完全不用一上来就搞这种多 Agent 联动，先挑顺手的一个用熟，就已经够你玩很久了。）
 
 ## 2. 先搞懂两个词：Agent 和 Agent Harness
 
-到了 2026 年，想把 AI 用起来，首先要了解一个概念：**Agent**。
+到了 2026 年，想把 AI 用起来，首先要了解一个概念：Agent。
 
 24 年和 25 年的时候，agent 还没有像 26 年这样突然火爆。之前的 [Manus](https://manus.im) 火起来，包括今年年初爆火的「小龙虾」[OpenClaw](https://openclaw.ai)（[GitHub](https://github.com/openclaw/openclaw)），原因其实都一样：**AI 不止是那个只会跟你聊聊天的工具了，它可以真的帮你干活了。**
 
 所以，我对 agent 的一个核心理解就是——**「执行」**。
 
-简单了解 agent 是什么之后，我们就能开启下一个主题：**Agent Harness**。
+简单了解 agent 是什么之后，我们就能开启下一个主题：Agent Harness。
 
 其实你完全可以简单理解成就是 agent，只不过这样写更准确。如果拆开来看，三者的关系大概是这样：
 
@@ -69,7 +69,7 @@ Gemini 这边的 [Antigravity](https://antigravity.google) 相比于前两家确
 
 **不想折腾海外订阅：直接上大肥鱼（DSH）**
 
-那么除了官方的 agent harness，还有哪些呢？这里不得不掏出我们的大肥鱼了——[DeepSeek Harness](https://www.deepseek.com/harness/)，简称 **DSH**（代码也开源在 [GitHub](https://github.com/deepseek-ai/deepseek-harness)）。因为 DeepSeek 那个蓝色鲸鱼 Logo 被大家戏称为「大肥鱼」，加上社区各种插件玩法，现在圈里都习惯这么叫它。
+那么除了官方的 agent harness，还有哪些呢？这里不得不掏出我们的大肥鱼了——[DeepSeek Harness](https://www.deepseek.com/harness/)，简称 DSH（代码也开源在 [GitHub](https://github.com/deepseek-ai/deepseek-harness)）。因为 DeepSeek 那个蓝色鲸鱼 Logo 被大家戏称为「大肥鱼」，加上社区各种插件玩法，现在圈里都习惯这么叫它。
 
 你下载之后，打开即用，不需要什么额外操作。如果你想进阶，直接去网上搜搜相关 DSH 攻略，现在教程和玩法也已经很多了。
 
@@ -81,7 +81,7 @@ Gemini 这边的 [Antigravity](https://antigravity.google) 相比于前两家确
 - [OpenCode](https://opencode.ai)（[GitHub](https://github.com/anomalyco/opencode)）：界面很清爽的终端编程 agent，支持随时切各家模型。
 - [Pi](https://pi.dev)（[GitHub](https://github.com/earendil-works/pi)）：走极简路线的轻量终端 agent，干净、方便自己折腾定制。
 
-不过这类开源 agent 需要你自己接入模型厂商的 **API**——你可以把 API Key 简单理解成一张「按量计费的通行证」，去厂商官网申请一串 Key 填进软件里就能用，用多少扣多少钱。对没接触过的小白来说，看着确实有点门槛，但真动手照着教程配一遍也就十来分钟，其实很低。
+不过这类开源 agent 需要你自己接入模型厂商的 API——你可以把 API Key 简单理解成一张「按量计费的通行证」，去厂商官网申请一串 Key 填进软件里就能用，用多少扣多少钱。对没接触过的小白来说，看着确实有点门槛，但真动手照着教程配一遍也就十来分钟，其实很低。
 
 不过如果你现阶段就是不想折腾的话，**优先国外御三家订阅，或者直接选 DSH**。
 
@@ -120,25 +120,25 @@ This is a beginner-friendly starter note for anyone who wants to try AI tools an
 
 ## 1. Picking an LLM (Large Language Model)
 
-The first step in picking an AI setup is choosing the underlying **LLM (Large Language Model)**—think of it as the AI's "brain." It decides how sharp the model is and how well it actually understands what you're asking.
+The first step in picking an AI setup is choosing the underlying LLM (Large Language Model)—think of it as the AI's "brain." It decides how sharp the model is and how well it actually understands what you're asking.
 
 The overseas "Big Three" have all been performing really well lately. Don't buy into online rumors about which one is dead or nerfed—just try them yourself. If you can subscribe to [Gemini](https://gemini.google.com), [GPT](https://chatgpt.com), and [Claude](https://claude.ai), prioritize those three first.
 
-On the domestic side, I don't use Chinese models as often, but based on what I've tried, I mainly recommend [DeepSeek](https://chat.deepseek.com) and [GLM](https://chatglm.cn) (if you want API access, check out [Zhipu BigModel](https://open.bigmodel.cn)). Both genuinely surprised me in a good way when I used them.
+On the domestic side, I don't use Chinese models as often, but based on what I've tried, I mainly recommend [DeepSeek](https://chat.deepseek.com) and [GLM](https://chatglm.cn) (if you want API access, check out the [DeepSeek API Platform](https://platform.deepseek.com) and [Zhipu BigModel](https://open.bigmodel.cn)). Both genuinely surprised me in a good way when I used them.
 
-Personally, I only subscribe to the Big Three. My everyday setup runs with [Claude Code](https://claude.com/product/claude-code) (**cc** for short) in the driver's seat, delegating tasks to the other two agents—so for Gemini and GPT, I just have cc call [Antigravity](https://antigravity.google) (**agy**) and [Codex](https://openai.com/codex/) to execute work.
+Personally, I only subscribe to the Big Three. My everyday setup runs with [Claude Code](https://claude.com/product/claude-code) (cc for short) in the driver's seat, delegating tasks to the other two agents—so for Gemini and GPT, I just have cc call [Antigravity](https://antigravity.google) (agy) and [Codex](https://openai.com/codex/) to execute work.
 
 (That said, if you're just starting out, don't bother with multi-agent orchestration right away. Getting comfortable with a single tool will already take you a long way.)
 
 ## 2. Two Words Worth Knowing First: Agent and Agent Harness
 
-In 2026, if you really want to put AI to work, the first concept to grasp is **Agent**.
+In 2026, if you really want to put AI to work, the first concept to grasp is Agent.
 
 Back in 2024 and 2025, agents hadn't blown up the way they suddenly did in 2026. The reason [Manus](https://manus.im) went viral earlier—and why "Little Lobster" [OpenClaw](https://openclaw.ai) ([GitHub](https://github.com/openclaw/openclaw)) exploded at the start of this year—comes down to the exact same shift: **AI is no longer just a chatbot stuck in a text box; it can actually get work done for you.**
 
 So if I had to boil down what an agent means to me into one word, it's **"execution."**
 
-Once you get what an agent is, the next term follows naturally: **Agent Harness**.
+Once you get what an agent is, the next term follows naturally: Agent Harness.
 
 In casual conversation, you can just treat it as another name for an agent—calling it an agent harness is simply more precise. Broken down, the three pieces fit together like this:
 
@@ -170,7 +170,7 @@ Google's [Antigravity](https://antigravity.google) lags a bit behind the other t
 
 **Don't want to deal with overseas subscriptions? Go straight for DSH ("Big Fat Fish")**
 
-Outside the Big Three's official harnesses, what else is worth using? That's where our "Big Fat Fish" comes in—[DeepSeek Harness](https://www.deepseek.com/harness/), or **DSH** for short (open-sourced on [GitHub](https://github.com/deepseek-ai/deepseek-harness)). People playfully nicknamed DeepSeek's blue whale logo the "big fat fish," and with all the community plugins and desktop-pet add-ons around it, the name stuck.
+Outside the Big Three's official harnesses, what else is worth using? That's where our "Big Fat Fish" comes in—[DeepSeek Harness](https://www.deepseek.com/harness/), or DSH for short (open-sourced on [GitHub](https://github.com/deepseek-ai/deepseek-harness)). People playfully nicknamed DeepSeek's blue whale logo the "big fat fish," and with all the community plugins and desktop-pet add-ons around it, the name stuck.
 
 You download it, open it, and it works right out of the box—no extra fiddling required. Whenever you want to go deeper, just search for DSH guides online; there are already tons of tutorials and community workflows out there.
 
@@ -182,7 +182,7 @@ The open-source community also has plenty of solid options:
 - [OpenCode](https://opencode.ai) ([GitHub](https://github.com/anomalyco/opencode)): clean terminal coding agent that makes switching between models effortless.
 - [Pi](https://pi.dev) ([GitHub](https://github.com/earendil-works/pi)): minimalist, lightweight terminal harness—clean and easy to customize if you like tinkering.
 
-The catch with open-source agents is that you need to connect your own model provider **API**. Think of an API key as a pay-as-you-go pass: you generate a key on the model provider's dashboard, paste it into the app, and only pay for what you use. It looks intimidating at first if you've never done it, though in practice following a guide takes about ten minutes—the barrier is much lower than it seems.
+The catch with open-source agents is that you need to connect your own model provider API. Think of an API key as a pay-as-you-go pass: you generate a key on the model provider's dashboard, paste it into the app, and only pay for what you use. It looks intimidating at first if you've never done it, though in practice following a guide takes about ten minutes—the barrier is much lower than it seems.
 
 Still, if you don't want to tinker right now, **stick with a Big Three subscription or DSH first**.
 

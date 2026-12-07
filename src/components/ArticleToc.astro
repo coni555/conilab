@@ -87,7 +87,9 @@ const groups = [
     const pad = (n: number) => String(n).padStart(2, "0");
     const update = () => {
       frame = 0;
-      headerHeight = masthead?.getBoundingClientRect().height ?? 0;
+      headerHeight = masthead && getComputedStyle(masthead).position === "sticky"
+        ? masthead.getBoundingClientRect().height
+        : 0;
       document.documentElement.style.setProperty("--article-masthead-height", `${headerHeight}px`);
       const gap = parseFloat(getComputedStyle(bookmark).getPropertyValue("--sp-24")) || 24;
       // Allow a small tolerance for font swaps and fractional scroll positions.
