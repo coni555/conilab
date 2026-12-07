@@ -32,9 +32,11 @@ const groups = [
 
   <button class="toc-bookmark" type="button" aria-haspopup="dialog" aria-controls="article-toc-dialog"
     aria-expanded="false" aria-label="打开目录 / Open contents" hidden>
-    <span class="bookmark-count"></span>
-    <span class="bookmark-title"></span>
-    <span class="bookmark-chevron" aria-hidden="true">⌃</span>
+    <span class="bookmark-ear" aria-hidden="true">
+      <span class="ear-line is-active"></span>
+      <span class="ear-line is-short"></span>
+      <span class="ear-line"></span>
+    </span>
   </button>
 
   <dialog id="article-toc-dialog" aria-labelledby="toc-dialog-title">
@@ -120,15 +122,25 @@ const groups = [
       if (current) {
         currentId = current.id;
         const label = current.lang === "zh" ? "本文目录" : "Contents";
-        bookmark.querySelector(".bookmark-count")!.textContent = `${candidates.length > 1 ? (current.lang === "zh" ? "中 " : "EN ") : ""}${current.count}`;
-        bookmark.querySelector(".bookmark-title")!.textContent = current.text.replace(/^\d{1,2}\s*[｜|]\s*/, "");
         bookmark.setAttribute("aria-label", `${label}: ${current.text}`);
       }
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    let scrollFadeTimer = 0;
+    const onScroll = () => {
+      schedule();
+      if (!desktop.matches) {
+        bookmark.classList.add("is-scrolling");
+        window.clearTimeout(scrollFadeTimer);
+        scrollFadeTimer = window.setTimeout(() => {
+          bookmark.classList.remove("is-scrolling");
+        }, 550);
+      }
+    };
     const close = () => { if (dialog.open) dialog.close(); };
     bookmark.hidden = false;
     bookmark.addEventListener("click", () => {
+      bookmark.classList.remove("is-scrolling");
       update();
       dialog.showModal();
       bookmark.setAttribute("aria-expanded", "true");
@@ -172,7 +184,7 @@ const groups = [
       link.addEventListener("pointerleave", () => { tooltip.hidden = true; });
       link.addEventListener("blur", () => { tooltip.hidden = true; });
     });
-    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     rail.addEventListener("scroll", () => { tooltip.hidden = true; }, { passive: true });
     window.addEventListener("resize", () => { tooltip.hidden = true; if (desktop.matches) close(); schedule(); });
     window.addEventListener("hashchange", schedule);
@@ -200,13 +212,16 @@ const groups = [
   .toc-tick:hover .tick-line { background: var(--accent-back); }
   .toc-tick[aria-current] .tick-line { width: var(--sp-36); height: var(--sp-3); background: var(--accent-front); }
   .toc-tooltip { position: fixed; z-index: 45; max-width: min(32ch, calc(100vw - var(--sp-96))); padding: var(--sp-8) var(--sp-12); border: var(--sp-hairline) solid var(--rule); background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: var(--fs-sm); line-height: var(--lh-normal); pointer-events: none; }
-  .toc-bookmark { position: fixed; z-index: 30; left: var(--sp-20); bottom: calc(var(--sp-24) + env(safe-area-inset-bottom)); max-width: calc(100vw - var(--sp-120)); min-height: var(--sp-48); display: flex; align-items: center; gap: var(--sp-10); padding: var(--sp-12) var(--sp-16); border: var(--sp-hairline) solid var(--rule); border-radius: var(--sp-28); background: var(--paper); color: var(--ink); cursor: pointer; }
+  .toc-bookmark { position: fixed; z-index: 30; left: 0; bottom: calc(var(--sp-96) + env(safe-area-inset-bottom)); width: var(--sp-24); height: var(--sp-52); padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: flex-start; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .toc-bookmark[hidden], .toc-tooltip[hidden] { display: none; }
-  .bookmark-count { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--accent-front-ink); white-space: nowrap; }
-  .bookmark-title { font-family: var(--sans); font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .bookmark-chevron { color: var(--ink-3); }
+  .bookmark-ear { width: var(--sp-18); height: var(--sp-48); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-4); border: var(--sp-hairline) solid var(--rule); border-left: none; border-radius: 0 var(--rad-xl) var(--rad-xl) 0; background: color-mix(in oklch, var(--paper) 92%, transparent); -webkit-backdrop-filter: blur(var(--sp-8)); backdrop-filter: blur(var(--sp-8)); opacity: 0.82; transition: opacity var(--dur-normal) ease, border-color var(--dur-quick) ease; }
+  .ear-line { width: var(--sp-8); height: var(--sp-2); background: var(--ink-3); border-radius: var(--rad-xs); }
+  .ear-line.is-active { width: var(--sp-10); background: var(--accent-front); }
+  .ear-line.is-short { width: var(--sp-6); opacity: 0.65; }
+  .toc-bookmark.is-scrolling .bookmark-ear { opacity: 0.3; }
+  .toc-bookmark:hover .bookmark-ear, .toc-bookmark:focus-visible .bookmark-ear, .toc-bookmark:active .bookmark-ear { opacity: 1; border-color: var(--accent-front); }
   button:focus-visible, a:focus-visible { outline: var(--sp-2) solid var(--accent-front); outline-offset: var(--sp-4); }
-  dialog { position: fixed; inset: auto var(--sp-16) calc(var(--sp-64) + var(--sp-24) + env(safe-area-inset-bottom)); margin: 0 auto; width: calc(100% - var(--sp-32)); max-width: 52ch; max-height: calc(100dvh - var(--article-masthead-height, var(--sp-80)) - var(--sp-120)); padding: var(--sp-20); border: var(--sp-hairline) solid var(--rule); background: var(--paper); color: var(--ink); }
+  dialog { position: fixed; inset: auto var(--sp-16) calc(var(--sp-24) + env(safe-area-inset-bottom)); margin: 0 auto; width: calc(100% - var(--sp-32)); max-width: 52ch; max-height: calc(100dvh - var(--article-masthead-height, var(--sp-80)) - var(--sp-80)); padding: var(--sp-20); border: var(--sp-hairline) solid var(--rule); background: var(--paper); color: var(--ink); }
   dialog[open] { display: flex; flex-direction: column; }
   dialog::backdrop { background: color-mix(in oklch, var(--ink) 18%, transparent); }
   .toc-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); margin-bottom: var(--sp-12); flex-shrink: 0; }
@@ -224,5 +239,5 @@ const groups = [
     .toc-rail { display: block; position: fixed; left: max(var(--sp-12), calc((100vw - var(--maxw)) / 2 - var(--sp-60))); top: calc(50% + var(--article-masthead-height, var(--sp-64)) / 2); transform: translateY(-50%); max-height: calc(100dvh - var(--article-masthead-height, var(--sp-80)) - var(--sp-64)); overflow-y: auto; scrollbar-width: thin; z-index: 30; }
     .toc-bookmark { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .tick-line { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .tick-line, .bookmark-ear { transition: none; } }
 </style>
