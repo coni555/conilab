@@ -17,24 +17,20 @@ const today =
     .replaceAll("/", ".");
 
 const primaryNav = [
-  { href: "/articles", label: "Articles" },
-  { href: "/notes", label: "Notes" },
-  { href: "/works", label: "Works" },
-];
-
-const moreNav = [
-  { href: "/library", label: "Library" },
-  { href: "/books", label: "Books" },
-  { href: "/milestones", label: "Milestones" },
+  { href: "/articles", labelEn: "Articles", labelZh: "文章" },
+  { href: "/notes", labelEn: "Notes", labelZh: "短想" },
+  { href: "/books", labelEn: "Books", labelZh: "书单" },
+  { href: "/library", labelEn: "Library", labelZh: "阅读库" },
 ];
 
 const metaNav = [
-  { href: "/about", label: "About" },
-  { href: "/join", label: "Join", cta: true },
+  { href: "/about", labelEn: "About", labelZh: "关于", external: false, cta: false },
+  { href: "https://conisumi.com", labelEn: "conisumi ↗", labelZh: "主站 ↗", external: true, cta: false },
+  { href: "/join", labelEn: "Join", labelZh: "订阅", external: false, cta: true },
 ];
 
 const pathname = Astro.url.pathname;
-const moreIsActive = moreNav.some((it) => pathname.startsWith(it.href));
+const isPrimaryActive = (href: string) => pathname.startsWith(href);
 ---
 
 <header class="masthead">
@@ -43,51 +39,37 @@ const moreIsActive = moreNav.some((it) => pathname.startsWith(it.href));
       <span slot="handle" class="handle">@coni — {today}</span>
     </Mark>
 
-    <nav class="primary" aria-label="Primary">
+    <nav class="primary" aria-label="主导航 / Primary" data-aria-zh="主导航" data-aria-en="Primary">
       <ul>
         {primaryNav.map((it) => (
           <li>
             <a
               href={it.href}
-              {...(pathname.startsWith(it.href) ? {"aria-current": "page"} : {})}
-            >{it.label}</a>
+              {...(isPrimaryActive(it.href) ? {"aria-current": "page"} : {})}
+            >
+              <span class="bilingual-nav"><span data-lang="zh" lang="zh">{it.labelZh}</span><span data-lang="en" lang="en">{it.labelEn}</span></span>
+            </a>
           </li>
         ))}
-        <li class="nav-more">
-          <button
-            class={`more-trigger ${moreIsActive ? "is-active" : ""}`}
-            aria-expanded="false"
-            aria-haspopup="true"
-          >More <span class="more-caret" aria-hidden="true">▾</span></button>
-          <ul class="more-dropdown">
-            {moreNav.map((it) => (
-              <li>
-                <a
-                  href={it.href}
-                  {...(pathname.startsWith(it.href) ? {"aria-current": "page"} : {})}
-                >{it.label}</a>
-              </li>
-            ))}
-          </ul>
-        </li>
       </ul>
     </nav>
 
-    <nav class="meta" aria-label="Meta">
+    <nav class="meta" aria-label="辅助导航 / Meta" data-aria-zh="辅助导航" data-aria-en="Meta">
       <ul>
         {metaNav.map((it) => (
           <li class={it.cta ? "nav-cta" : undefined}>
             <a
               href={it.href}
-              {...(pathname.startsWith(it.href) ? {"aria-current": "page"} : {})}
-            >{it.label}</a>
+              {...(it.external ? { target: "_blank", rel: "noopener" } : {})}
+              {...(!it.external && pathname.startsWith(it.href) ? {"aria-current": "page"} : {})}
+            ><span class="bilingual-nav"><span data-lang="zh" lang="zh">{it.labelZh}</span><span data-lang="en" lang="en">{it.labelEn}</span></span></a>
           </li>
         ))}
       </ul>
     </nav>
 
     <div class="utility">
-      <div class="lang-switcher" role="group" aria-label="Language">
+      <div class="lang-switcher" role="group" aria-label="语言 / Language" data-aria-zh="语言" data-aria-en="Language">
         <button data-lang="both" class="lang-btn is-active" aria-pressed="true">中 / EN</button>
         <button data-lang="zh"   class="lang-btn">中</button>
         <button data-lang="en"   class="lang-btn">EN</button>
@@ -144,7 +126,7 @@ const moreIsActive = moreNav.some((it) => pathname.startsWith(it.href));
     moreDropdown.addEventListener("click", (e) => e.stopPropagation());
     // Escape 关闭
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && moreTrigger.getAttribute("aria-expanded") === "true") {
         closeDropdown();
         moreTrigger.focus();
       }
@@ -168,12 +150,14 @@ const moreIsActive = moreNav.some((it) => pathname.startsWith(it.href));
     if (mode === "zh") root.classList.add("show-zh");
     else if (mode === "en") root.classList.add("show-en");
     else root.classList.add("show-both");
+    root.lang = mode === "en" ? "en" : "zh-CN";
     btns.forEach((b) => {
       const on = b.dataset.lang === mode;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", String(on));
     });
     try { localStorage.setItem("conilab-lang", mode); } catch {}
+    window.dispatchEvent(new CustomEvent("conilab:languagechange", { detail: { mode } }));
   };
   btns.forEach((b) =>
     b.addEventListener("click", () => apply(b.dataset.lang || "both"))
@@ -190,10 +174,13 @@ const moreIsActive = moreNav.some((it) => pathname.startsWith(it.href));
   const themeLabel = themeBtn?.querySelector<HTMLSpanElement>(".theme-label");
   const syncTheme = () => {
     const isDark = root.classList.contains("dark");
+    const mode = root.classList.contains("show-zh") ? "zh" : root.classList.contains("show-en") ? "en" : "both";
     themeBtn?.setAttribute("aria-pressed", String(isDark));
-    if (themeLabel) themeLabel.textContent = isDark ? "NIGHT" : "DAY";
+    themeBtn?.setAttribute("aria-label", isDark ? (mode === "zh" ? "切换到日间模式" : mode === "en" ? "Switch to light mode" : "切换到日间模式 / Switch to light mode") : (mode === "zh" ? "切换到夜间模式" : mode === "en" ? "Switch to dark mode" : "切换到夜间模式 / Switch to dark mode"));
+    if (themeLabel) themeLabel.textContent = isDark ? (mode === "zh" ? "夜" : mode === "en" ? "NIGHT" : "夜 · NIGHT") : (mode === "zh" ? "昼" : mode === "en" ? "DAY" : "昼 · DAY");
   };
   syncTheme();
+  window.addEventListener("conilab:languagechange", syncTheme);
   themeBtn?.addEventListener("click", () => {
     root.classList.toggle("dark");
     syncTheme();
@@ -250,7 +237,7 @@ const moreIsActive = moreNav.some((it) => pathname.startsWith(it.href));
   /* ── Primary nav ── */
   nav.primary ul {
     display: flex;
-    gap: var(--sp-28);
+    gap: var(--sp-18);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -258,11 +245,17 @@ const moreIsActive = moreNav.some((it) => pathname.startsWith(it.href));
     font-size: var(--fs-md);
   }
   nav.primary a {
+    display: inline-flex;
     color: var(--ink-2);
     border-bottom: var(--sp-hairline) solid transparent;
     padding-bottom: var(--sp-2);
     transition: color var(--dur-quick), border-color var(--dur-quick);
   }
+  .bilingual-nav { display: inline-flex; flex-direction: column; gap: 0; line-height: var(--lh-condensed); vertical-align: middle; }
+  .bilingual-nav [data-lang="zh"] { font-size: var(--fs-base); }
+  .bilingual-nav [data-lang="en"] { font-size: var(--fs-sm); font-family: var(--mono); letter-spacing: 0.04em; }
+  :global(html.show-zh) .bilingual-nav,
+  :global(html.show-en) .bilingual-nav { gap: 0; }
   nav.primary a:hover,
   nav.primary a[aria-current="page"] {
     color: var(--accent-deep-ink);
@@ -274,6 +267,9 @@ const moreIsActive = moreNav.some((it) => pathname.startsWith(it.href));
     position: relative;
   }
   .more-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-4);
     font-family: var(--sans);
     font-size: var(--fs-md);
     color: var(--ink-2);
@@ -458,13 +454,14 @@ const moreIsActive = moreNav.some((it) => pathname.startsWith(it.href));
 
   /* ── Responsive ── */
   @media (max-width: 720px) {
-    .masthead { position: static; }
+    .masthead { position: static; padding: var(--sp-10) 0; }
     .masthead-row { flex-wrap: wrap; gap: var(--sp-10); }
+    .handle { display: none; }
     nav.primary { order: 3; flex-basis: 100%; }
     nav.primary ul {
-      gap: var(--sp-14) var(--sp-18);
-      justify-content: flex-start;
-      flex-wrap: wrap;
+      gap: var(--sp-8);
+      justify-content: space-between;
+      flex-wrap: nowrap;
     }
     nav.meta {
       order: 4;
@@ -473,9 +470,15 @@ const moreIsActive = moreNav.some((it) => pathname.startsWith(it.href));
       padding-left: 0;
     }
     nav.meta ul {
-      gap: var(--sp-14) var(--sp-18);
+      gap: var(--sp-18);
     }
     .theme-label { display: none; }
     .theme-toggle { padding: var(--sp-4) var(--sp-8); }
+  }
+  @media (min-width: 721px) and (max-width: 1100px) {
+    .handle { display: none; }
+    .masthead-row { flex-wrap: wrap; gap: var(--sp-12); }
+    nav.primary { order: 3; flex-basis: 100%; }
+    nav.primary ul { justify-content: center; }
   }
 </style>

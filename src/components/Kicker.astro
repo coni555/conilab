@@ -8,18 +8,20 @@ import CoinGlyph from "./CoinGlyph.astro";
 
 interface Props {
   text: string;
+  textZh?: string;
+  textEn?: string;
   accent?: boolean;
   /** 是否在前置 ⊙ glyph，默认 true。设 false 时纯文字 kicker */
   glyph?: boolean;
   as?: "div" | "span";
 }
-const { text, accent = false, glyph = true, as = "div" } = Astro.props;
+const { text, textZh, textEn, accent = false, glyph = true, as = "div" } = Astro.props;
 const Tag = as as any;
 ---
 
 <Tag class={`kicker ${accent ? "kicker--accent" : ""}`}>
   {glyph && <CoinGlyph variant="ring" />}
-  <span>{text}</span>
+  {textZh && textEn ? <span class="kicker-text"><span data-lang="zh">{textZh}</span><span data-lang="en">{textEn}</span></span> : <span>{text}</span>}
 </Tag>
 
 <style>
@@ -38,4 +40,5 @@ const Tag = as as any;
     color: var(--accent-front);
     letter-spacing: 0.14em;
   }
+  .kicker-text { display: inline-flex; gap: var(--sp-6); }
 </style>

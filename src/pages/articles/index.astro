@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import { marked } from "marked";
 import Kicker from "../../components/Kicker.astro";
 import { slugOf, fmtDate } from "../../lib/content";
+import TagList from "../../components/TagList.astro";
 
 const all = await getCollection("articles");
 const articles = all
@@ -42,20 +43,18 @@ const readMin = (chars: number) => Math.max(Math.ceil(chars / 400), 1);
   <section class="almanac">
     <div class="wrap">
       <header class="almanac-head">
-        <Kicker text="articles · 文档登记簿" />
-        <h1 class="almanac-title">
-          The journal — <em>read twice, kept once</em>
-        </h1>
+        <Kicker text="articles · 文档登记簿" textZh="文章登记簿" textEn="Articles registry" />
+        <h1 class="almanac-title"><span data-lang="zh" class="cjk">长文——<em>读两次，留一份</em></span><span data-lang="en">The journal — <em>read twice, kept once</em></span></h1>
         <p class="almanac-lede cjk" data-lang="zh" lang="zh">
           每篇 ≥ <em>3000 字</em>，登记两次：一面中文，一面英文。
         </p>
         <p class="almanac-lede-en" data-lang="en" lang="en">
-          Each piece is registered <em>twice</em> — once in 中文, once in English.
+          Each piece is registered <em>twice</em> — once in Chinese, once in English.
         </p>
         <dl class="almanac-meta">
-          <dt>Total</dt><dd>{articles.length} entr{articles.length === 1 ? "y" : "ies"}</dd>
-          <dt>Min length</dt><dd>3000 字</dd>
-          <dt>Cadence</dt><dd>no schedule — when it's ready</dd>
+          <dt><span data-lang="zh">总数</span><span data-lang="en">Total</span></dt><dd><span data-lang="zh">{articles.length} 篇</span><span data-lang="en">{articles.length} entr{articles.length === 1 ? "y" : "ies"}</span></dd>
+          <dt><span data-lang="zh">最短篇幅</span><span data-lang="en">Min length</span></dt><dd><span data-lang="zh">3000 字</span><span data-lang="en">3,000 Chinese characters</span></dd>
+          <dt><span data-lang="zh">频率</span><span data-lang="en">Cadence</span></dt><dd><span data-lang="zh">不定期，写好再发</span><span data-lang="en">no schedule — when it's ready</span></dd>
         </dl>
       </header>
 
@@ -72,7 +71,7 @@ const readMin = (chars: number) => Math.max(Math.ceil(chars / 400), 1);
                 <h2 class="year-num">{y}</h2>
                 <span class="year-rule" aria-hidden="true"></span>
                 <span class="year-count">
-                  {byYear.get(y)!.length} entr{byYear.get(y)!.length === 1 ? "y" : "ies"}
+                  <span data-lang="zh">{byYear.get(y)!.length} 篇</span><span data-lang="en">{byYear.get(y)!.length} entr{byYear.get(y)!.length === 1 ? "y" : "ies"}</span>
                 </span>
               </header>
 
@@ -90,11 +89,11 @@ const readMin = (chars: number) => Math.max(Math.ceil(chars / 400), 1);
                         <span class="entry-title-en" data-lang="en">{a.data.title_en}</span>
                       </span>
                       <span class="entry-tags">
-                        {(a.data.tags ?? []).slice(0, 3).join(" · ")}
+                        <TagList tags={(a.data.tags ?? []).slice(0, 3)} />
                         {a.body && (() => {
                           const chars = countZhChars(a.body);
                           return chars > 0 ? (
-                            <span class="entry-reading">{chars} 字 · ~{readMin(chars)} min</span>
+                            <span class="entry-reading"><span data-lang="zh">{chars} 字 · 约 {readMin(chars)} 分钟</span><span data-lang="en">{chars} Chinese chars · ~{readMin(chars)} min</span></span>
                           ) : null;
                         })()}
                       </span>
@@ -121,13 +120,30 @@ const readMin = (chars: number) => Math.max(Math.ceil(chars / 400), 1);
     margin-bottom: var(--sp-44);
   }
   .almanac-title {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-12);
     font-family: var(--serif);
     font-size: clamp(var(--fs-7xl), 4vw, 48px);
-    line-height: 1.1;
+    line-height: var(--lh-condensed);
     margin: var(--sp-12) 0 var(--sp-18);
     color: var(--ink);
     font-weight: var(--fw-medium);
     letter-spacing: -0.01em;
+  }
+  .almanac-title > span { display: block; text-wrap: balance; }
+  :global(html.show-both) .almanac-title > [data-lang="en"] {
+    font-size: var(--fs-5xl);
+    font-weight: var(--fw-normal);
+    color: var(--ink-2);
+  }
+  .almanac-title [data-lang="zh"] :global(em) {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  @media (max-width: 720px) {
+    .almanac-title { font-size: var(--fs-6xl); }
+    :global(html.show-both) .almanac-title > [data-lang="en"] { font-size: var(--fs-3xl); }
   }
   .almanac-title :global(em) {
     font-style: italic;
@@ -161,14 +177,21 @@ const readMin = (chars: number) => Math.max(Math.ceil(chars / 400), 1);
   /* dl 改为 dt-dd 列对应：dt 一列 / dd 一列，每行一对 */
   .almanac-meta {
     display: grid;
-    grid-template-columns: max-content 1fr;
+    grid-template-columns: max-content minmax(0, 1fr);
     column-gap: var(--sp-22);
-    row-gap: var(--sp-6);
+    row-gap: var(--sp-12);
     font-family: var(--mono);
     font-size: var(--fs-2xs);
     margin: 0;
-    max-width: 380px;
+    max-width: 60ch;
   }
+  .almanac-meta dt, .almanac-meta dd {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-4);
+  }
+  .almanac-meta [data-lang] { margin-left: 0; }
+  .almanac-meta dd [data-lang="en"] { color: var(--ink-3); }
   .almanac-meta dt {
     text-transform: uppercase;
     letter-spacing: 0.14em;
@@ -307,6 +330,10 @@ const readMin = (chars: number) => Math.max(Math.ceil(chars / 400), 1);
   }
 
   .entry-tags {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--sp-4);
     font-family: var(--mono);
     font-size: var(--fs-2xs);
     letter-spacing: 0.1em;
@@ -315,8 +342,11 @@ const readMin = (chars: number) => Math.max(Math.ceil(chars / 400), 1);
     text-align: right;
   }
   @media (max-width: 900px) {
-    .entry-tags { text-align: left; }
+    .entry-tags { align-items: flex-start; text-align: left; }
   }
+
+  .entry-tags > :global(span[data-lang]),
+  .entry-reading > span { display: block; margin-left: 0; }
 
   .entry-reading {
     display: block;

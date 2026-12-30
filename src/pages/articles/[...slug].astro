@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ReadingTrack from "../../components/ReadingTrack.astro";
+import TagList from "../../components/TagList.astro";
 import ArticleMusic from "../../components/ArticleMusic.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 import { getCollection } from "astro:content";
@@ -89,7 +90,7 @@ const zhCharCount = (zhHtmlRaw.replace(/<[^>]*>/g, "").replace(/\s+/g, "")).leng
 const readMinutes = Math.max(Math.ceil(zhCharCount / 400), 1);
 
 const dateStr = new Date(data.published_at).toISOString().slice(0, 10);
-const tagsStr = (data.tags ?? []).join(" · ");
+const tags = data.tags ?? [];
 const currentSlug = slugOf(article);
 ---
 
@@ -116,12 +117,12 @@ const currentSlug = slugOf(article);
       <header class="article-head">
         <div class="article-meta">
           <time datetime={dateStr}>{dateStr}</time>
-          {tagsStr && <span class="dot">·</span>}
-          {tagsStr && <span class="tags">{tagsStr}</span>}
+          {tags.length > 0 && <span class="dot">·</span>}
+          {tags.length > 0 && <span class="tags"><TagList tags={tags} /></span>}
           <span class="dot">·</span>
-          <span class="wc">{zhCharCount} 字</span>
+          <span class="wc"><span data-lang="zh">{zhCharCount} 字</span><span data-lang="en">{zhCharCount} Chinese chars</span></span>
           <span class="dot">·</span>
-          <span class="rt">~{readMinutes} min</span>
+          <span class="rt"><span data-lang="zh">约 {readMinutes} 分钟</span><span data-lang="en">~{readMinutes} min</span></span>
         </div>
         <h1 class="article-titles">
           <span class="article-title cjk" lang="zh" {...(zhOnly ? {} : { "data-lang": "zh" })}>{data.title_zh}</span>
@@ -163,7 +164,7 @@ const currentSlug = slugOf(article);
         {!zhOnly && (
           <div class="article-flip" aria-hidden="true">
             <span class="flip-rule"></span>
-            <span class="flip-text">⊙ &nbsp; TURN IT OVER &nbsp; ⊙</span>
+            <span class="flip-text"><span data-lang="zh">⊙ &nbsp; 翻到另一面 &nbsp; ⊙</span><span data-lang="en">⊙ &nbsp; TURN IT OVER &nbsp; ⊙</span></span>
             <span class="flip-rule"></span>
           </div>
         )}
@@ -176,11 +177,11 @@ const currentSlug = slugOf(article);
       </div>
 
       {(newer || older) && (
-        <nav class="article-nav" aria-label="Adjacent articles">
+        <nav class="article-nav" aria-label="相邻文章 / Adjacent articles" data-aria-zh="相邻文章" data-aria-en="Adjacent articles">
           {older ? (
             <a class="nav-link nav-prev" href={`/articles/${older.slug}/`}>
               <span class="nav-arrow" aria-hidden="true">←</span>
-              <span class="nav-label">Older · 上一篇</span>
+              <span class="nav-label"><span data-lang="zh">上一篇</span><span data-lang="en">Older</span></span>
               <span class="nav-title-zh cjk" data-lang="zh" lang="zh">{older.title_zh}</span>
               <span class="nav-title-en" data-lang="en">{older.title_en}</span>
             </a>
@@ -188,7 +189,7 @@ const currentSlug = slugOf(article);
 
           {newer ? (
             <a class="nav-link nav-next" href={`/articles/${newer.slug}/`}>
-              <span class="nav-label">Newer · 下一篇</span>
+              <span class="nav-label"><span data-lang="zh">下一篇</span><span data-lang="en">Newer</span></span>
               <span class="nav-arrow" aria-hidden="true">→</span>
               <span class="nav-title-zh cjk" data-lang="zh" lang="zh">{newer.title_zh}</span>
               <span class="nav-title-en" data-lang="en">{newer.title_en}</span>

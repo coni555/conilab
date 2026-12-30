@@ -29,9 +29,7 @@ const notes = allNotes
 // noteSlugOf is identical to slugOf — both collections use the same id pattern
 const noteSlugOf = slugOf;
 
-const colophonEntries = [
-  { label: "Shipping", value: `${articles.length} entr${articles.length === 1 ? "y" : "ies"} · 已登记` },
-];
+const colophonEntries = [{ label: "Shipping", labelZh: "发布", labelEn: "Shipping", value: `${articles.length} entries`, valueZh: `${articles.length} 篇已登记`, valueEn: `${articles.length} entries registered` }];
 ---
 
 <Base>
@@ -42,7 +40,7 @@ const colophonEntries = [
     <div class="wrap">
       <div class="hero-rubric">
         <CoinGlyph variant="ring" />
-        <span>conilab.cn — a notebook with two faces</span>
+        <span><span data-lang="zh">conilab.cn — 一本有两面的笔记本</span><span data-lang="en">conilab.cn — a notebook with two faces</span></span>
         <CoinGlyph variant="ring" />
       </div>
 
@@ -51,7 +49,7 @@ const colophonEntries = [
           <div class="hero-side-tag">正面 · ZH</div>
           <h1 class="hero-title cjk" lang="zh">
             正面读一次<br />
-            <em>翻过来</em>再读一次
+            <em>翻过来</em><span class="hero-phrase">再读一次</span>
           </h1>
           <p class="hero-sub cjk" lang="zh">
             不是<em>翻译</em>。是同一个想法落在<br />
@@ -108,13 +106,13 @@ const colophonEntries = [
        ============================================================ -->
   <section class="chapter chapter--articles" id="articles">
     <div class="wrap">
-      <ChapterHead num="Ⅰ" label="ARTICLES" allHref="/articles">
-        The journal — <em>read twice, kept once</em>
+      <ChapterHead num="Ⅰ" label="ARTICLES" labelZh="文章" allHref="/articles">
+        <span data-lang="zh" class="cjk">长文——<em>读两次，留一份</em></span><span data-lang="en">The journal — <em>read twice, kept once</em></span>
       </ChapterHead>
 
       {articles.length === 0 ? (
         <div class="placeholder">
-          <Kicker text="no entries yet · 暂无文章" accent />
+          <Kicker text="no entries yet · 暂无文章" textZh="暂无文章" textEn="No entries yet" accent />
           <div class="bilingual">
             <p data-lang="zh" class="cjk">
               第一篇<em>三千字以上</em>的长文正在酿。同一个核——
@@ -142,7 +140,7 @@ const colophonEntries = [
           ))}
           <li class="recent-all">
             <a href="/articles/" class="recent-all-link">
-              View all {articles.length} entr{articles.length === 1 ? "y" : "ies"} <span aria-hidden="true">→</span>
+              <span data-lang="zh">查看全部 {articles.length} 篇</span><span data-lang="en">View all {articles.length} entr{articles.length === 1 ? "y" : "ies"}</span> <span aria-hidden="true">→</span>
             </a>
           </li>
         </ol>
@@ -155,13 +153,13 @@ const colophonEntries = [
        ============================================================ -->
   <section class="chapter chapter--notes" id="notes">
     <div class="wrap">
-      <ChapterHead num="Ⅱ" label="NOTES" allHref="/notes" side="back">
-        The margins — <em>quick takes, kept brief</em>
+      <ChapterHead num="Ⅱ" label="NOTES" labelZh="短想" allHref="/notes" side="back">
+        <span data-lang="zh" class="cjk">页边——<em>短一点，留下来</em></span><span data-lang="en">The margins — <em>quick takes, kept brief</em></span>
       </ChapterHead>
 
       {notes.length === 0 ? (
         <div class="placeholder">
-          <Kicker text="no notes yet · 暂无短想" accent />
+          <Kicker text="no notes yet · 暂无短想" textZh="暂无短想" textEn="No notes yet" accent />
           <div class="bilingual">
             <p data-lang="zh" class="cjk">
               这里以后会是<em>三言两语</em>就能说完的短想——书摘、
@@ -195,7 +193,7 @@ const colophonEntries = [
           ))}
           <li class="recent-all">
             <a href="/notes/" class="recent-all-link recent-all-link--notes">
-              View all {notes.length} entr{notes.length === 1 ? "y" : "ies"} <span aria-hidden="true">→</span>
+              <span data-lang="zh">查看全部 {notes.length} 条</span><span data-lang="en">View all {notes.length} entr{notes.length === 1 ? "y" : "ies"}</span> <span aria-hidden="true">→</span>
             </a>
           </li>
         </ol>
@@ -210,15 +208,16 @@ const colophonEntries = [
     <div class="wrap">
       <div class="registry-grid">
         <dl class="hero-meta">
-          <dt>Faces</dt>        <dd>two — by design</dd>
-          <dt>Languages</dt>    <dd>中文 · English</dd>
-          <dt>Articles</dt>     <dd>≥ 3000 字 · 不定期 · when it's ready</dd>
-          <dt>Notes</dt>        <dd>brief · whenever</dd>
+          <dt><span data-lang="zh">定位</span><span data-lang="en">Focus</span></dt><dd><span data-lang="zh">纯个人双语博客</span><span data-lang="en">pure bilingual personal blog</span></dd>
+          <dt><span data-lang="zh">语言</span><span data-lang="en">Languages</span></dt><dd>中文 · English</dd>
+          <dt><span data-lang="zh">文章</span><span data-lang="en">Articles</span></dt><dd><span data-lang="zh">≥ 3000 字 · 不定期</span><span data-lang="en">≥ 3000 Chinese characters · when it's ready</span></dd>
+          <dt><span data-lang="zh">短想</span><span data-lang="en">Notes</span></dt><dd><span data-lang="zh">简短 · 随时</span><span data-lang="en">brief · whenever</span></dd>
+          <dt><span data-lang="zh">主站</span><span data-lang="en">Home</span></dt><dd><a href="https://conisumi.com" target="_blank" rel="noopener"><span data-lang="zh">作品与「堇」→ conisumi.com ↗</span><span data-lang="en">works &amp; growth → conisumi.com ↗</span></a></dd>
         </dl>
 
         <ColophonCard
           bureau="conilab.cn"
-          bureauList={["conilab.cn", "github/coni555"]}
+          bureauList={["conilab.cn", "conisumi.com", "github/coni555"]}
           entries={colophonEntries}
         />
       </div>
@@ -231,8 +230,8 @@ const colophonEntries = [
        ============================================================ -->
   <section class="chapter" id="principles">
     <div class="wrap">
-      <ChapterHead num="Ⅲ" label="PRINCIPLES">
-        What this notebook <em>refuses</em>
+      <ChapterHead num="Ⅲ" label="PRINCIPLES" labelZh="原则">
+        <span data-lang="zh" class="cjk">这本笔记本<em>拒绝什么</em></span><span data-lang="en">What this notebook <em>refuses</em></span>
       </ChapterHead>
 
       <ol class="principles">
@@ -305,6 +304,14 @@ const colophonEntries = [
     justify-content: center;
     gap: var(--sp-14);
   }
+  .hero-rubric > span {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-4) var(--sp-16);
+    text-align: center;
+  }
+  .hero-rubric :global(.coin-glyph) { flex-shrink: 0; }
 
   /* —— 对联式中英并置（conilab 招牌版式） —— */
   .hero-couplet {
@@ -361,8 +368,9 @@ const colophonEntries = [
     color: var(--ink);
     font-variation-settings: "opsz" 72;
   }
-  .hero-side--front .hero-title { font-family: var(--cjk-serif); }
+  .hero-side--front .hero-title { font-family: var(--cjk-serif); text-wrap: balance; line-height: var(--lh-condensed); }
   .hero-title :global(em) { font-weight: var(--fw-light); }
+  .hero-phrase { display: inline-block; white-space: nowrap; }
   .hero-side--front .hero-title :global(em) {
     /* CJK em：不 italic，走 globals.css 的 dotted 蓝下划线 */
     color: var(--accent-front-ink);
@@ -383,6 +391,9 @@ const colophonEntries = [
   }
   .hero-side--front .hero-sub { font-family: var(--cjk-serif); }
   .hero-side--back  .hero-sub { margin-left: auto; }
+  @media (max-width: 900px) {
+    .hero-side--back .hero-sub { margin-left: 0; }
+  }
   /* 英文段 em italic，中文段走 globals.css 的 CJK em（normal + 蓝 dotted） */
   .hero-side--front .hero-sub :global(em) { color: var(--accent-front-ink); }
   .hero-side--back  .hero-sub :global(em) {
@@ -454,8 +465,8 @@ const colophonEntries = [
     color: var(--ink-3);
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: var(--sp-6) var(--sp-18);
-    max-width: 380px;
+    gap: var(--sp-18) var(--sp-24);
+    max-width: 100%;
     margin: 0;
   }
   .hero-meta dt {
@@ -468,9 +479,15 @@ const colophonEntries = [
     font-family: var(--sans);
     font-size: var(--fs-md);
   }
+  .hero-meta dt, .hero-meta dd { display: grid; align-content: start; gap: var(--sp-4); }
+  .hero-meta :is(dt, dd) > span[data-lang] + span[data-lang] { margin-inline-start: 0; }
+  :global(html.show-both) .hero-meta dd > [data-lang="en"] { color: var(--ink-3); }
 
   /* ─── CHAPTER ─── */
-  .chapter { padding: var(--sp-32) 0; position: relative; z-index: 1; }
+  .chapter { padding: var(--sp-32) 0; position: relative; z-index: 1; scroll-margin-top: var(--sp-96); }
+  @media (max-width: 720px) {
+    .chapter { scroll-margin-top: calc(var(--sp-120) + var(--sp-96)); }
+  }
 
   .placeholder {
     padding: var(--sp-48) 0;
@@ -542,6 +559,7 @@ const colophonEntries = [
     display: flex;
     flex-direction: column;
     gap: var(--sp-3);
+    min-width: 0;
   }
   .recent-title-zh {
     font-family: var(--cjk-serif);
@@ -576,12 +594,18 @@ const colophonEntries = [
     border-bottom: var(--sp-hairline) solid color-mix(in oklch, var(--accent-back) 50%, var(--rule));
     padding-bottom: var(--sp-2);
   }
+  .recent-all-link { display: inline-flex; gap: var(--sp-6); }
+  .recent-all-link > span[data-lang] + span[data-lang] { margin-inline-start: 0; }
   .recent-all-link:hover { color: var(--accent-back-ink); }
   @media (max-width: 720px) {
     .recent-link {
-      grid-template-columns: max-content 1fr max-content;
-      gap: var(--sp-12);
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "date arrow" "titles titles";
+      gap: var(--sp-8) var(--sp-12);
     }
+    .recent-date { grid-area: date; }
+    .recent-titles { grid-area: titles; gap: var(--sp-8); }
+    .recent-arrow { grid-area: arrow; }
   }
 
   /* ─── PRINCIPLES list ─── */

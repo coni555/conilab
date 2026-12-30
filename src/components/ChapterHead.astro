@@ -16,15 +16,19 @@ import CoinGlyph from "./CoinGlyph.astro";
 interface Props {
   num: string;             // "I" / "II" / "III"
   label: string;           // "ARTICLES"
+  labelZh?: string;
   allHref?: string;
   allLabel?: string;
+  allLabelZh?: string;
   side?: "front" | "back"; // 决定 bar / num 颜色，对应硬币正反面
 }
 const {
   num,
   label,
+  labelZh,
   allHref,
   allLabel = "All",
+  allLabelZh = "全部",
   side = "front",
 } = Astro.props;
 ---
@@ -35,25 +39,25 @@ const {
     <CoinGlyph variant="ring" />
     <span class="num">{num}</span>
     <span class="dot" aria-hidden="true">·</span>
-    <span class="label">{label}</span>
+    <span class="label">{labelZh && <span data-lang="zh">{labelZh}</span>}<span data-lang={labelZh ? "en" : undefined}>{label}</span></span>
   </div>
   <h2 class="chapter-title">
     <slot />
   </h2>
   {allHref && (
-    <a class="all-link" href={allHref}>{allLabel} <span aria-hidden="true">→</span></a>
+    <a class="all-link" href={allHref}><span data-lang="zh">{allLabelZh}</span><span data-lang="en">{allLabel}</span> <span aria-hidden="true">→</span></a>
   )}
 </div>
 
 <style>
   .chapter-head {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "num all"
-      "title all";
+      "title title";
     column-gap: var(--sp-24);
-    row-gap: var(--sp-10);
+    row-gap: var(--sp-18);
     align-items: end;
     padding: var(--sp-48) 0 var(--sp-26);
     border-bottom: var(--sp-hairline) solid var(--rule);
@@ -100,17 +104,33 @@ const {
 
   .chapter-title {
     grid-area: title;
+    display: grid;
+    gap: var(--sp-12);
+    min-width: 0;
     font-family: var(--serif);
     font-weight: var(--fw-normal);
     font-size: var(--fs-7xl);
     letter-spacing: -0.015em;
-    line-height: var(--lh-title-loose);
+    line-height: var(--lh-condensed);
     margin: 0;
+  }
+  /* Slot content belongs to the parent page, so these selectors must cross
+     Astro's component scope. Each language gets its own deliberate line. */
+  .chapter-title > :global([data-lang]) { display: block; text-wrap: balance; }
+  .chapter-title > :global([data-lang="zh"]) { font-family: var(--cjk-serif); }
+  :global(html.show-both) .chapter-title > :global([data-lang="en"]) {
+    font-size: var(--fs-4xl);
+    color: var(--ink-2);
   }
   .chapter-title :global(em) {
     font-style: italic;
     font-weight: var(--fw-light);
     color: var(--ink-2);
+  }
+  .chapter-title :global([data-lang="zh"] em) {
+    display: inline-block;
+    font-style: normal;
+    white-space: nowrap;
   }
   .all-link {
     grid-area: all;
@@ -119,16 +139,21 @@ const {
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-3);
-    align-self: end;
-    padding-bottom: var(--sp-6);
+    align-self: center;
+    white-space: nowrap;
     border-bottom: var(--sp-hairline) solid transparent;
     transition: color var(--dur-quick), border-color var(--dur-quick);
   }
+  .label, .all-link { display: inline-flex; gap: var(--sp-6); }
+  .all-link > span[data-lang] + span[data-lang] { margin-inline-start: 0; }
   .all-link:hover {
     color: var(--accent-front-ink);
     border-bottom-color: var(--accent-front);
   }
   @media (max-width: 720px) {
     .chapter-title { font-size: var(--fs-5xl); }
+    :global(html.show-both) .chapter-title > :global([data-lang="en"]) { font-size: var(--fs-2xl); }
+    .chapter-head { column-gap: var(--sp-12); padding-top: var(--sp-28); }
+    .chapter-num .bar { width: var(--sp-20); }
   }
 </style>

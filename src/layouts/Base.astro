@@ -25,7 +25,7 @@ const ogImage = image.startsWith("http") ? image : new URL(image, site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -58,6 +58,7 @@ const ogImage = image.startsWith("http") ? image : new URL(image, site).href;
         if (lang === "zh") document.documentElement.classList.add("show-zh");
         else if (lang === "en") document.documentElement.classList.add("show-en");
         else document.documentElement.classList.add("show-both");
+        document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
 
         var savedTheme = localStorage.getItem("conilab-theme");
         var theme = savedTheme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -70,11 +71,34 @@ const ogImage = image.startsWith("http") ? image : new URL(image, site).href;
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main"><span data-lang="zh">跳到正文</span><span data-lang="en">Skip to content</span></a>
     <Masthead />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    <script>
+      const syncLocalizedAttributes = () => {
+        const html = document.documentElement;
+        const mode = html.classList.contains("show-zh") ? "zh" : html.classList.contains("show-en") ? "en" : "both";
+        document.querySelectorAll<HTMLElement>("[data-aria-zh][data-aria-en]").forEach((el) => {
+          const zh = el.dataset.ariaZh || "";
+          const en = el.dataset.ariaEn || "";
+          el.setAttribute("aria-label", mode === "zh" ? zh : mode === "en" ? en : `${zh} / ${en}`);
+        });
+        document.querySelectorAll<HTMLElement>("[data-title-zh][data-title-en]").forEach((el) => {
+          const zh = el.dataset.titleZh || "";
+          const en = el.dataset.titleEn || "";
+          el.title = mode === "zh" ? zh : mode === "en" ? en : `${zh} / ${en}`;
+        });
+        document.querySelectorAll<HTMLImageElement>("img[data-alt-zh][data-alt-en]").forEach((img) => {
+          const zh = img.dataset.altZh || "";
+          const en = img.dataset.altEn || "";
+          img.alt = mode === "zh" ? zh : mode === "en" ? en : `${zh} / ${en}`;
+        });
+      };
+      syncLocalizedAttributes();
+      window.addEventListener("conilab:languagechange", syncLocalizedAttributes);
+    </script>
   </body>
 </html>

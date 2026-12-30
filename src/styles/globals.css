@@ -87,7 +87,9 @@ h1 em, h2 em, h3 em {
  * （不用 :lang(zh) — 因为 <html lang="zh-CN"> 会把所有 em 都误中）
  * ───────────────────────────────────────────────────────────── */
 .cjk em, [data-lang="zh"] em {
-  font-style: normal;
+  /* CJK emphasis is an invariant: component-scoped heading rules must not
+     turn Chinese into synthetic italics. English emphasis stays italic. */
+  font-style: normal !important;
   color: inherit;
   text-decoration: underline;
   text-decoration-style: var(--cjk-em-line);
@@ -109,6 +111,15 @@ h1 em, h2 em, h3 em {
  * 如 404 页 `h1 span { display: block }` 会反杀这条全局隐藏规则）*/
 html.show-zh [data-lang="en"]:not(.lang-btn) { display: none !important; }
 html.show-en [data-lang="zh"]:not(.lang-btn) { display: none !important; }
+
+/* Inline bilingual UI pairs need visible separation in the dual-language mode. */
+html.show-both :where(
+  a, button, dt, dd, .kicker-text, .year-count, .entry-reading,
+  .section-label, .books-count, .collection-total, .section-count,
+  .source, .ms-count, .tl-date, .co-dl-k, .l, .v, .tags, .wc, .rt
+) > span[data-lang] + span[data-lang] {
+  margin-inline-start: var(--sp-6);
+}
 /* show-both（默认）什么都不藏 */
 
 /* 文章里英文段视觉降级（当中英共显，英文做"译注"风）*/

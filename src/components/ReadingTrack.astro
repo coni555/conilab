@@ -29,7 +29,7 @@ const { slug, kind, titleZh = "", titleEn = "" } = Astro.props;
   aria-label="Toggle bookmark"
 >
   <span class="bookmark-mark" aria-hidden="true">⊙</span>
-  <span class="bookmark-label">MARK</span>
+  <span class="bookmark-label"></span>
 </button>
 
 <script>
@@ -89,9 +89,17 @@ const { slug, kind, titleZh = "", titleEn = "" } = Astro.props;
       const marked = !!s.bookmarks[slug];
       btn.classList.toggle("is-marked", marked);
       btn.setAttribute("aria-pressed", String(marked));
-      if (labelEl) labelEl.textContent = marked ? "MARKED" : "MARK";
+      const mode = document.documentElement.classList.contains("show-zh") ? "zh" : document.documentElement.classList.contains("show-en") ? "en" : "both";
+      const labels = marked
+        ? { zh: "已收藏", en: "MARKED", both: "已收藏 · MARKED" }
+        : { zh: "收藏", en: "MARK", both: "收藏 · MARK" };
+      if (labelEl) labelEl.textContent = labels[mode];
+      btn.setAttribute("aria-label", marked
+        ? (mode === "zh" ? "取消收藏" : mode === "en" ? "Remove bookmark" : "取消收藏 / Remove bookmark")
+        : (mode === "zh" ? "收藏" : mode === "en" ? "Bookmark" : "收藏 / Bookmark"));
     };
     refreshBtn();
+    window.addEventListener("conilab:languagechange", refreshBtn);
 
     btn.addEventListener("click", () => {
       const s = read();

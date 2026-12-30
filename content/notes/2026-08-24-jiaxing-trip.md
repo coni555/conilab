@@ -1,5 +1,6 @@
 ---
 title_zh: 游嘉兴有感
+title_en: Reflections on a Trip to Jiaxing
 published_at: 2026-08-24
 tags:
   - 旅行
@@ -262,3 +263,256 @@ AI根本替代不了此刻正在海岸线边绿道骑车、吹着海风、感受
 的瞬间。
 
 感谢嘉兴带给我美好体验。
+
+<!-- LANG:EN -->
+
+I took a trip to Jiaxing with my roommates these past two days.
+
+<figure class="shot">
+  <img src="/resources/jiaxing-wind-turbines-road.jpg" alt="A row of wind turbines stretching into the distance along the Jiaxing coast beneath a clearing sky after rain" />
+</figure>
+
+Let me start with my first impression of Jiaxing.
+
+Ridiculous as it sounds, the first thing that came to mind was—toilets.
+
+I never once had to hold it in while I was in Jiaxing. Walk for a bit and you could pretty much always find a restroom.
+
+The public restrooms in downtown Jiaxing and its scenic and shopping areas were, honestly, excellent.
+
+Why was I paying so much attention to toilets?
+
+Because I am a toilet warrior. The first thing I do whenever I go somewhere is look for one.
+
+---
+
+Jiaxing has no subway, so getting around was admittedly not ideal.
+
+I did get to try the tram, though. That was new and fun.
+
+<figure class="shot">
+  <img src="/resources/jiaxing-tram.jpg" alt="A Jiaxing tram stopped beside the platform" loading="lazy" />
+</figure>
+
+Later, we settled for shared electric scooters or bicycles.
+
+My roommates usually called them the little green, blue, and yellow ones.
+
+It was my first time riding one of those shared electric scooters, and it felt pretty good.
+
+Since I did not know the roads or directions very well, I spent almost the whole ride following right behind my roommate, hahaha.
+
+---
+
+On the first day, we visited Jiaxing's South Lake and the nearby Catholic church.
+
+At last, I saw the Red Boat of South Lake, something I had only ever read about in history textbooks. It was also my first time experiencing this style of Catholic architecture up close.
+
+<figure class="gallery gallery-two">
+  <img src="/resources/jiaxing-red-boat.jpg" alt="The Red Boat moored on the waters of South Lake in Jiaxing" loading="lazy" />
+  <img src="/resources/jiaxing-church.jpg" alt="Jiaxing Catholic Church beneath a blue sky and layered clouds" loading="lazy" />
+  <figcaption>The Red Boat of South Lake · Catholic Church</figcaption>
+</figure>
+
+After walking around, we went to a mall in Nanhu District.
+
+How should I put it...
+
+There were so few people that it was baffling.
+
+Nothing like the crowd you would expect on a normal weekend.
+
+After dinner, we went to see *The Odyssey*.
+
+No notes. The sound and visuals were incredible.
+
+And I have to praise the hotel my roommate found. It came to only 36 yuan per person for the night, but the stay was genuinely great.
+
+That evening, I also discovered the proper way to use a hotel television:
+
+watching music videos.
+
+Jay Chou, JJ Lin, and Joker Xue played one after another while the few of us lay there, thoroughly enjoying the show.
+
+<figure class="gallery gallery-three">
+  <img src="/resources/jiaxing-hotel-mv-jay.jpg" alt="A Jay Chou music video playing on the hotel television" loading="lazy" />
+  <img src="/resources/jiaxing-hotel-mv-jj.jpg" alt="A JJ Lin music video playing on the hotel television" loading="lazy" />
+  <img src="/resources/jiaxing-hotel-mv-xue.jpg" alt="A Joker Xue music video playing on the hotel television" loading="lazy" />
+  <figcaption>Jay Chou · JJ Lin · Joker Xue</figcaption>
+</figure>
+
+Very laid-back. Very comfortable.
+
+---
+
+On the second morning, since we had barely made any plans, we spent the entire morning wandering around and looking for somewhere to go.
+
+After circling around for ages, we finally found a proper big mall where we could have lunch: Wuyue Plaza in Haiyan County.
+
+The moment I stepped inside, I actually thought:
+
+Yes, this is the kind of mall crowd I know.
+
+At last, it felt no different from the malls I usually visit.
+
+The afternoon was when the best part of the Jiaxing trip began.
+
+We went to Chaoyin Pavilion and looked out at the sea.
+
+<figure class="shot">
+  <img src="/resources/jiaxing-sea-lighthouse.jpg" alt="The open sea outside Chaoyin Pavilion and a lighthouse extending into the water" loading="lazy" />
+</figure>
+
+The sea breeze there was incredibly strong, and it felt amazing against us.
+
+Once we reached the shore, we continued all the way to the lighthouse and took a few photos standing on the rocks. It was a great experience.
+
+<figure class="shot">
+  <img src="/resources/jiaxing-rocks.jpg" alt="Coastal rocks and waves stirred up by the wind" loading="lazy" />
+</figure>
+
+But what came next was even better.
+
+We suddenly spotted a row of huge wind turbines in the distance.
+
+So we thought:
+
+Why not go take a look?
+
+At first, because it was raining, we were even going to take a cab there.
+
+But as we walked, we happened to find a whole row of shared bikes parked by the road.
+
+And, as luck would have it, the rain stopped too.
+
+Then a thought suddenly occurred to us:
+
+Let's ride there.
+
+And that led to what felt like the most “free” stretch of my entire afternoon.
+
+I had not ridden a bicycle in a very long time.
+
+Probably seven or eight years.
+
+The last time I had properly ridden one was likely when I was a child.
+
+So when I first sat on the bike, I was even a little worried:
+
+What if I have already forgotten how to ride?
+
+It turned out I was overthinking it completely.
+
+The moment I got on, all that muscle memory came rushing back.
+
+Every move felt effortless.
+
+And just like that, we rode down the street together.
+
+At that moment, I suddenly remembered all those scenes of “youth” I had seen online—
+
+a group of people on bicycles, racing forward together.
+
+Watching those scenes before, I had simply thought they looked youthful.
+
+It was only when I was riding among them myself that I understood their appeal.
+
+Music was playing from my phone as I rode and watched the road ahead.
+
+The weather, which had still been rainy moments before, suddenly cleared completely.
+
+It made the whole atmosphere feel even more vivid.
+
+After riding for a while, we spotted a greenway beside us.
+
+My roommate said:
+
+“Riding up there has to feel amazing.”
+
+So we turned onto it immediately.
+
+And it did. It felt incredible.
+
+The sea ran right alongside the greenway.
+
+<figure class="shot">
+  <img src="/resources/jiaxing-bikes-by-sea.jpg" alt="Shared bicycles parked beside a coastal greenway in Jiaxing" loading="lazy" />
+</figure>
+
+The sea breeze kept blowing over us as we rode, and I did not feel hot at all.
+
+Of course, the price was that I later discovered I had gotten sunburned. I had not felt a thing at the time, haha.
+
+But in that moment, it truly felt amazing.
+
+There was almost no one on the entire greenway except my roommates and me.
+
+We shouted as we rode.
+
+It felt so youthful.
+
+And so free.
+
+At that moment, a word suddenly leapt into my mind:
+
+Freedom.
+
+<figure class="shot">
+  <img src="/resources/jiaxing-wind-turbine-sky.jpg" alt="Looking up from beneath a wind turbine at blue sky clearing after the rain" loading="lazy" />
+</figure>
+
+Then another, rather strange thought occurred to me.
+
+All that talk about AI replacing me.
+
+AI could never replace the me who was riding along a coastal greenway at that very moment, feeling the sea breeze and experiencing “freedom.”
+
+For that instant, it truly felt as though—
+
+the whole world had suddenly opened wide.
+
+Right then, I thought:
+
+This trip was worth it.
+
+2026 has been so good.
+
+Life is experience, after all.
+
+I do not know how to describe what riding felt like in that moment.
+
+It felt as if, beyond the fact that I was cycling along a coastal greenway, I had no other thought in my mind.
+
+But I know that, in that moment, I was “free.”
+
+My body was free.
+
+And my heart was free too.
+
+More and more, I feel that
+
+going out to experience new things I have never encountered before
+
+is an absolutely right choice.
+
+The entire trip cost only two or three hundred yuan, round trip, yet it gave me so many experiences I had never had before.
+
+It was worth it.
+
+Those experiences may last only a few hours, or even a few brief minutes,
+
+but the feelings they leave behind
+
+may continue to nourish me for a long time to come.
+
+Experiential capital compounds too.
+
+So much of life is simply about experiencing.
+
+Feeling.
+
+Gathering moments that, when you look back in the future, will make you think—
+
+“I'm glad I went.”
+
+Thank you, Jiaxing, for giving me such a wonderful experience.

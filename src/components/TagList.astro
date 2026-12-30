@@ -1,0 +1,15 @@
+---
+interface Props { tags: string[]; separator?: string }
+const { tags, separator = " · " } = Astro.props;
+const zh: Record<string, string> = {
+  habits: "习惯", investing: "投资", making: "创作", reflections: "复盘",
+};
+const en: Record<string, string> = {
+  "体验": "Experience", "创作": "Making", "复盘": "Reflections", "大学": "University",
+  "实习": "Internship", "成长": "Growth", "旅行": "Travel", "职场": "Work",
+  "自我认知": "Self-awareness", "认知成长": "Learning", "运营成长": "Operations",
+  "选择": "Choices", "预期管理": "Expectations", "AI": "AI", habits: "Habits",
+  investing: "Investing", making: "Making", reflections: "Reflections",
+};
+---
+<span data-lang="zh">{tags.map((tag) => zh[tag] ?? tag).join(separator)}</span><span data-lang="en">{tags.map((tag) => en[tag] ?? tag).join(separator)}</span>

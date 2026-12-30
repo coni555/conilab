@@ -10,7 +10,7 @@ const groups = [
 ---
 
 <div data-article-toc>
-  <nav class="toc-rail" aria-label="章节导航 / Chapter navigation">
+  <nav class="toc-rail" aria-label="章节导航 / Chapter navigation" data-aria-zh="章节导航" data-aria-en="Chapter navigation">
     {groups.map((group) => (
       <div class="toc-group" data-toc-lang={group.lang} {...(zhOnly ? {} : { "data-lang": group.lang })}>
         <span class="toc-group-label">{group.label}</span>
@@ -31,7 +31,7 @@ const groups = [
   <span class="toc-tooltip" hidden aria-hidden="true"></span>
 
   <button class="toc-bookmark" type="button" aria-haspopup="dialog" aria-controls="article-toc-dialog"
-    aria-expanded="false" aria-label="打开目录 / Open contents" hidden>
+    aria-expanded="false" aria-label="打开目录 / Open contents" data-aria-zh="打开目录" data-aria-en="Open contents" hidden>
     <span class="bookmark-ear" aria-hidden="true">
       <span class="ear-line is-active"></span>
       <span class="ear-line is-short"></span>
@@ -42,9 +42,9 @@ const groups = [
   <dialog id="article-toc-dialog" aria-labelledby="toc-dialog-title">
     <header class="toc-dialog-head">
       <h2 id="toc-dialog-title"><span data-lang="zh">本文目录</span><span data-lang="en">Contents</span></h2>
-      <button class="toc-close" type="button" aria-label="关闭目录 / Close contents">×</button>
+      <button class="toc-close" type="button" aria-label="关闭目录 / Close contents" data-aria-zh="关闭目录" data-aria-en="Close contents">×</button>
     </header>
-    <nav class="toc-dialog-list" aria-label="文章目录 / Table of contents">
+    <nav class="toc-dialog-list" aria-label="文章目录 / Table of contents" data-aria-zh="文章目录" data-aria-en="Table of contents">
       {groups.map((group) => (
         <div data-toc-list-lang={group.lang} {...(zhOnly ? {} : { "data-lang": group.lang })}>
           <p class="toc-list-label">{group.label}</p>

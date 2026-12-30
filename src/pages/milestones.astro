@@ -4,45 +4,47 @@ import Kicker from "../components/Kicker.astro";
 
 interface Milestone {
   date: string;
+  date_en?: string;
   text: string;
+  text_en: string;
 }
 
 const milestones: Milestone[] = [
-  { date: "2024 · 暑假", text: "IP+浪前双重课程，首次开启认知进化" },
-  { date: "2024.8.28", text: "充值 GPT Plus 会员，正式接触 AI 领域" },
-  { date: "2024.11.6", text: "发布公众号第一篇文章——《AI为啥没懂你，教你几招轻松提升回答质量》" },
-  { date: "2024.12.9", text: "1km 体测成绩从雷打不动的 4min30s 突破到 4min10s" },
-  { date: "2024.12.26", text: "老友记第一季收尾，首次担任运营小组长并获得超级组长称号" },
-  { date: "2025.1.1", text: "跟随舍友爬一坤山，一天步数突破 3w7" },
-  { date: "2025.1.14", text: "运营学院完结，初步建立对运营的整体认知" },
-  { date: "2025.3.8", text: "第一次独立一人参与大型活动并完成预约入住酒店流程" },
-  { date: "2025.3.12", text: "开始每日记录（情绪/反思/小确幸），是我好习惯的一个巨大转折点" },
-  { date: "2025.4.8", text: "第一次全程不走路跑完 5 公里，配速 5’47" },
-  { date: "2025.5.5", text: "出版「AI+阅读」个人实操指南" },
-  { date: "2025.5.19", text: "1km 体测再突破，成绩 3min57s" },
-  { date: "2025.6.19", text: "首次尝试无字幕观影《Notting Hill》，成为我最爱的爱情电影" },
-  { date: "2025.07 — 08", text: "地瓜群以及浪前运营实习：从 0 到 1 做活动策划，首次主持会议和直播等" },
-  { date: "2025.10.10", text: "阅读 Nick 佬的两本投资书籍，理财观重新塑造" },
-  { date: "2025.12.5", text: "B站 Lv6 达成" },
-  { date: "2025.12.22", text: "了结一段恋爱关系，在亲密关系中成长" },
-  { date: "2026.3.7", text: "体验付费 Claude Code，开启 Agent 体验" },
-  { date: "2026.3.11", text: "MacBook 到手，身份叙事切换，最有性价比的一笔自我投资" },
-  { date: "2026.03 — 04", text: "线上策划两段运营活动，成功投入实践" },
-  { date: "2026.4.20", text: "发布 Claude Code 实操手册，第一次尝试产品售卖，被市场肯定" },
-  { date: "2026.4.21", text: "3000 字前阶段复盘，无 AI 使用" },
-  { date: "2026.05", text: "构建个人网站 conilab.cn" },
-  { date: "2026.5.17", text: "优化 Claude Code 使用手册并交付付费用户" },
-  { date: "2026.5.26", text: "首次集中开发 iOS 产品，完成 FreeGrid App 图标" },
-  { date: "2026.5.27", text: "首次办理的护照、港澳通行证到手" },
-  { date: "2026.6.7", text: "第一次正式发布、宣传 FreeGrid App" },
-  { date: "2026.6.16", text: "FreeGrid 小红书内容爆量 99+" },
-  { date: "2026.6.23", text: "入职新通教育产品运营实习生" },
-  { date: "2026.6.23", text: "FreeGrid 通过 Apple 审核，上架 App Store" },
-  { date: "2026.7.11", text: "明确未来方向，正式攻克日语五十音图" },
-  { date: "2026.7.26", text: "办理招商银行万事达借记卡" },
-  { date: "2026.7.29", text: "独立看房谈租，积累一次完整租房经验" },
-  { date: "2026.7.30", text: "租房正式落地，解决困扰多日的住宿问题" },
-  { date: "2026.7.31", text: "首次到上海，参加鹰角嘉年华并探索外滩" },
+  { date: "2024 · 暑假", date_en: "Summer 2024", text: "IP+浪前双重课程，首次开启认知进化", text_en: "Took the IP and Langqian courses, beginning my first real shift in how I think." },
+  { date: "2024.8.28", text: "充值 GPT Plus 会员，正式接触 AI 领域", text_en: "Subscribed to GPT Plus and began exploring AI in earnest." },
+  { date: "2024.11.6", text: "发布公众号第一篇文章——《AI为啥没懂你，教你几招轻松提升回答质量》", text_en: "Published my first WeChat article, “Why AI Didn’t Understand You — A Few Ways to Get Better Answers.”" },
+  { date: "2024.12.9", text: "1km 体测成绩从雷打不动的 4min30s 突破到 4min10s", text_en: "Improved my 1 km fitness-test time from a stubborn 4:30 to 4:10." },
+  { date: "2024.12.26", text: "老友记第一季收尾，首次担任运营小组长并获得超级组长称号", text_en: "Finished the first season of Friends, led an operations group for the first time, and was named a standout group leader." },
+  { date: "2025.1.1", text: "跟随舍友爬一坤山，一天步数突破 3w7", text_en: "Climbed Yikun Mountain with my roommates and passed 37,000 steps in one day." },
+  { date: "2025.1.14", text: "运营学院完结，初步建立对运营的整体认知", text_en: "Completed Operations Academy and formed an initial big-picture view of operations." },
+  { date: "2025.3.8", text: "第一次独立一人参与大型活动并完成预约入住酒店流程", text_en: "Attended a large event on my own for the first time and handled the full hotel booking and check-in process." },
+  { date: "2025.3.12", text: "开始每日记录（情绪/反思/小确幸），是我好习惯的一个巨大转折点", text_en: "Started a daily log of emotions, reflections, and small joys — a major turning point in building good habits." },
+  { date: "2025.4.8", text: "第一次全程不走路跑完 5 公里，配速 5’47", text_en: "Ran 5 km without walking for the first time, at a 5:47 pace." },
+  { date: "2025.5.5", text: "出版「AI+阅读」个人实操指南", text_en: "Published a practical personal guide to AI-assisted reading." },
+  { date: "2025.5.19", text: "1km 体测再突破，成绩 3min57s", text_en: "Set another 1 km fitness-test best: 3:57." },
+  { date: "2025.6.19", text: "首次尝试无字幕观影《Notting Hill》，成为我最爱的爱情电影", text_en: "Watched Notting Hill without subtitles for the first time; it became my favorite romance film." },
+  { date: "2025.07 — 08", text: "地瓜群以及浪前运营实习：从 0 到 1 做活动策划，首次主持会议和直播等", text_en: "Operations internships with Digua Community and Langqian: planned events from zero to one and hosted meetings and livestreams for the first time." },
+  { date: "2025.10.10", text: "阅读 Nick 佬的两本投资书籍，理财观重新塑造", text_en: "Read two investing books by Nick Maggiulli and reshaped how I think about money." },
+  { date: "2025.12.5", text: "B站 Lv6 达成", text_en: "Reached Level 6 on Bilibili." },
+  { date: "2025.12.22", text: "了结一段恋爱关系，在亲密关系中成长", text_en: "Closed a chapter in a romantic relationship and grew through intimacy." },
+  { date: "2026.3.7", text: "体验付费 Claude Code，开启 Agent 体验", text_en: "Tried the paid version of Claude Code and began working with coding agents." },
+  { date: "2026.3.11", text: "MacBook 到手，身份叙事切换，最有性价比的一笔自我投资", text_en: "Got my MacBook — a shift in how I saw myself and one of my best investments in personal growth." },
+  { date: "2026.03 — 04", text: "线上策划两段运营活动，成功投入实践", text_en: "Planned two online operations campaigns and put what I had learned into practice." },
+  { date: "2026.4.20", text: "发布 Claude Code 实操手册，第一次尝试产品售卖，被市场肯定", text_en: "Released a practical Claude Code handbook, sold a product for the first time, and found real market validation." },
+  { date: "2026.4.21", text: "3000 字前阶段复盘，无 AI 使用", text_en: "Wrote a 3,000-character retrospective without using AI." },
+  { date: "2026.05", text: "构建个人网站 conilab.cn", text_en: "Built my personal website, conilab.cn." },
+  { date: "2026.5.17", text: "优化 Claude Code 使用手册并交付付费用户", text_en: "Refined the Claude Code handbook and delivered it to paying users." },
+  { date: "2026.5.26", text: "首次集中开发 iOS 产品，完成 FreeGrid App 图标", text_en: "Focused on building an iOS product for the first time and completed the FreeGrid app icon." },
+  { date: "2026.5.27", text: "首次办理的护照、港澳通行证到手", text_en: "Received my first passport and travel permit for Hong Kong and Macao." },
+  { date: "2026.6.7", text: "第一次正式发布、宣传 FreeGrid App", text_en: "Officially launched and promoted FreeGrid for the first time." },
+  { date: "2026.6.16", text: "FreeGrid 小红书内容爆量 99+", text_en: "A FreeGrid post on Xiaohongshu took off — 99+." },
+  { date: "2026.6.23", text: "入职新通教育产品运营实习生", text_en: "Joined Shinyway Education as a product operations intern." },
+  { date: "2026.6.23", text: "FreeGrid 通过 Apple 审核，上架 App Store", text_en: "FreeGrid passed Apple review and launched on the App Store." },
+  { date: "2026.7.11", text: "明确未来方向，正式攻克日语五十音图", text_en: "Clarified my next direction and mastered the Japanese kana." },
+  { date: "2026.7.26", text: "办理招商银行万事达借记卡", text_en: "Opened a China Merchants Bank Mastercard debit card." },
+  { date: "2026.7.29", text: "独立看房谈租，积累一次完整租房经验", text_en: "Viewed apartments and negotiated rent independently, completing the rental process for the first time." },
+  { date: "2026.7.30", text: "租房正式落地，解决困扰多日的住宿问题", text_en: "Secured an apartment and resolved a housing problem that had weighed on me for days." },
+  { date: "2026.7.31", text: "首次到上海，参加鹰角嘉年华并探索外滩", text_en: "Visited Shanghai for the first time, attended the Hypergryph Carnival, and explored the Bund." },
 ];
 ---
 
@@ -53,24 +55,25 @@ const milestones: Milestone[] = [
   <section class="milestones">
     <div class="wrap">
       <header class="ms-head">
-        <Kicker text="milestones · 里程碑" accent />
+        <Kicker text="milestones · 里程碑" textZh="里程碑" textEn="Milestones" accent />
         <h1 class="ms-title">
           <span class="cjk" data-lang="zh" lang="zh">一路向上</span>
           <span class="ms-title-en" data-lang="en">Up and to the right</span>
         </h1>
-        <p class="ms-lede" data-lang="en">
-          Every step counts.
-        </p>
-        <p class="ms-count">{milestones.length} milestones logged</p>
-        <span class="zh-only-badge" aria-hidden="true">中文 · ZH ONLY</span>
+        <p class="ms-lede cjk" data-lang="zh">每一步都算数。本页已迁往主站 <a href="https://conisumi.com/growth/" target="_blank" rel="noopener">conisumi.com/growth/ ↗</a>，并化作「堇」的每一片花瓣。</p>
+        <p class="ms-lede" data-lang="en">Every step counts. This timeline has moved to <a href="https://conisumi.com/growth/" target="_blank" rel="noopener">conisumi.com/growth/ ↗</a>, where each entry grows a petal on Sumi.</p>
+        <p class="ms-count"><span data-lang="zh">已记录 {milestones.length} 个里程碑</span><span data-lang="en">{milestones.length} milestones logged</span></p>
       </header>
 
       <ol class="timeline">
-        {milestones.map((m, i) => (
+        {milestones.map((m) => (
           <li class="tl-item">
             <span class="tl-dot" aria-hidden="true" />
-            <span class="tl-date">{m.date}</span>
-            <p class="tl-text cjk" lang="zh">{m.text}</p>
+            <span class="tl-date">
+              {m.date_en && m.date_en !== m.date ? <><span data-lang="zh">{m.date}</span><span data-lang="en">{m.date_en}</span></> : m.date}
+            </span>
+            <p class="tl-text cjk" data-lang="zh" lang="zh">{m.text}</p>
+            <p class="tl-text tl-text-en" data-lang="en" lang="en">{m.text_en}</p>
           </li>
         ))}
       </ol>
@@ -106,6 +109,8 @@ const milestones: Milestone[] = [
     font-weight: var(--fw-medium);
     margin: 0 0 var(--sp-8);
   }
+  .ms-title > span { display: block; }
+  :global(html.show-both) .ms-title > span + span { margin-top: var(--sp-6); }
   .ms-title-en {
     font-family: var(--serif);
     font-style: italic;
@@ -126,24 +131,6 @@ const milestones: Milestone[] = [
     text-transform: uppercase;
     color: var(--ink-3);
     margin: 0;
-  }
-
-  /* ── ZH-only badge (visible only in EN-only mode) ── */
-  .zh-only-badge {
-    display: none;
-    align-items: center;
-    margin-top: var(--sp-12);
-    padding: var(--sp-3) var(--sp-10);
-    font-family: var(--mono);
-    font-size: var(--fs-2xs);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent-back-ink);
-    border: var(--sp-hairline) solid color-mix(in oklch, var(--accent-back) 50%, var(--rule));
-    border-radius: var(--rad-pill);
-  }
-  :global(html.show-en) .zh-only-badge {
-    display: inline-flex;
   }
 
   /* ── TIMELINE ── */
@@ -215,6 +202,7 @@ const milestones: Milestone[] = [
     margin: 0;
     font-weight: var(--fw-light);
   }
+  .tl-text-en { font-family: var(--serif); color: var(--ink-3); font-style: italic; margin-top: var(--sp-4); }
 
   /* hover 高亮 */
   .tl-item:hover .tl-dot {

@@ -9,7 +9,11 @@
 import CoinGlyph from "./CoinGlyph.astro";
 interface Entry {
   label: string;
+  labelZh?: string;
+  labelEn?: string;
   value: string;
+  valueZh?: string;
+  valueEn?: string;
   accent?: boolean;
   href?: string;
 }
@@ -27,7 +31,7 @@ const {
 } = Astro.props;
 ---
 
-<aside class="colophon-card" aria-label="Dispatch and colophon" data-stamp={stamp}>
+<aside class="colophon-card" aria-label="试验登记 / Labnote registry" data-stamp={stamp} data-stamp-zh="⊙ 试验登记" data-stamp-en="⊙ LABNOTE REGISTRY">
   <div class="co-head">
     <div class="co-poster" aria-hidden="true">
       <!-- 双面 motif：左右两枚同心圆，象征硬币正反 / 中英 / 阅读·写作 -->
@@ -46,7 +50,7 @@ const {
       </svg>
     </div>
     <dl class="co-dl">
-      <dt class="co-dl-k">REGISTRY</dt>
+      <dt class="co-dl-k"><span data-lang="zh">登记</span><span data-lang="en">REGISTRY</span></dt>
       <dd class="co-dl-v">
         <strong>{bureau}</strong>
         {bureauList.length > 1 && (
@@ -68,9 +72,9 @@ const {
     {entries.map((e) => (
       <div class="co-line">
         <span class="k" aria-hidden="true">•</span>
-        <span class="l">{e.label}</span>
+        <span class="l">{e.labelZh && <span data-lang="zh">{e.labelZh}</span>}<span data-lang={e.labelZh ? "en" : undefined}>{e.labelEn ?? e.label}</span></span>
         <span class={`v ${e.accent ? "accent" : ""}`}>
-          {e.href ? <a href={e.href}>{e.value}</a> : e.value}
+          {e.href ? <a href={e.href}>{e.value}</a> : e.valueZh ? <><span data-lang="zh">{e.valueZh}</span><span data-lang="en">{e.valueEn ?? e.value}</span></> : e.value}
         </span>
       </div>
     ))}
@@ -107,6 +111,8 @@ const {
     letter-spacing: 0.16em;
     color: var(--accent-front);
   }
+  :global(html.show-zh) .colophon-card::before { content: attr(data-stamp-zh); }
+  :global(html.show-en) .colophon-card::before { content: attr(data-stamp-en); }
   .co-stamp {
     position: absolute;
     right: var(--sp-18);
@@ -180,7 +186,7 @@ const {
   .co-body { display: grid; gap: var(--sp-2); }
   .co-line {
     display: grid;
-    grid-template-columns: var(--sp-20) var(--sp-72) 1fr;
+    grid-template-columns: var(--sp-20) max-content minmax(0, 1fr);
     gap: var(--sp-12);
     align-items: baseline;
     padding: var(--sp-6) 0;
@@ -204,6 +210,16 @@ const {
     font-family: var(--mono);
     font-size: var(--fs-md);
     color: var(--ink);
+  }
+  .co-line .l, .co-line .v { display: grid; gap: var(--sp-4); }
+  .co-line :is(.l, .v) > span[data-lang] + span[data-lang] { margin-inline-start: 0; }
+  .co-dl-list { display: block; margin-left: 0; margin-top: var(--sp-4); }
+  @media (max-width: 720px) {
+    .colophon-card { padding: var(--sp-28) var(--sp-20); }
+    .co-head { grid-template-columns: var(--sp-48) minmax(0, 1fr); gap: var(--sp-12); }
+    .co-poster { width: var(--sp-48); height: var(--sp-48); }
+    .co-line { grid-template-columns: max-content minmax(0, 1fr); }
+    .co-line .k { display: none; }
   }
   .co-line .v.accent { color: var(--accent-front-ink); }
   .co-line .v a {

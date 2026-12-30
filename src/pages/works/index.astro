@@ -1,7 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Kicker from "../../components/Kicker.astro";
-import CoinGlyph from "../../components/CoinGlyph.astro";
 
 const works = [
   {
@@ -13,6 +12,7 @@ const works = [
       "A ledger that converts net worth into days of freedom — it doesn't ask what you spent, it asks how long you can stay free. iOS, macOS, Android, web. Local only, no network.",
     href: "https://apps.apple.com/cn/app/freegrid/id6781104287",
     tag: "app",
+    tag_zh: "应用",
     date: "2026",
   },
   {
@@ -22,6 +22,7 @@ const works = [
     desc_en: "A hands-on handbook for building agents with Claude Code. Dark A4 long-scroll, printable.",
     href: "https://cc-use.conilab.cn/",
     tag: "handbook",
+    tag_zh: "手册",
     date: "2026",
   },
   {
@@ -31,6 +32,7 @@ const works = [
     desc_en: "Characters that stuck with me.",
     href: "https://zitui.conilab.cn",
     tag: "oshi",
+    tag_zh: "自推",
     date: "2026",
   },
 ];
@@ -43,13 +45,10 @@ const works = [
   <section class="resources">
     <div class="wrap">
       <header class="resources-head">
-        <Kicker text="works · 作品" accent />
-        <h1 class="resources-title cjk" data-lang="zh" lang="zh">
-          可以公开的创作结果
-        </h1>
-        <h2 class="resources-title-en" data-lang="en" lang="en">
-          Public artifacts
-        </h2>
+        <Kicker text="archived · 已迁至主站" textZh="已迁至主站" textEn="Moved to conisumi.com" accent />
+        <h1><span class="resources-title cjk" data-lang="zh" lang="zh">可以公开的创作结果</span><span class="resources-title-en" data-lang="en" lang="en">Public artifacts</span></h1>
+        <p class="resources-lede cjk" data-lang="zh">conilab.cn 现已收纯为个人博客，最新作品与交互标本统一维护在 <a href="https://conisumi.com/works/" target="_blank" rel="noopener">conisumi.com/works/ ↗</a>。</p>
+        <p class="resources-lede" data-lang="en">conilab.cn is now a pure personal blog. Current works and interactive specimens live at <a href="https://conisumi.com/works/" target="_blank" rel="noopener">conisumi.com/works/ ↗</a>.</p>
         <p class="resources-lede-en" data-lang="en">
           Things I've made and shipped.
         </p>
@@ -60,7 +59,7 @@ const works = [
           <li class="resource-entry">
             <a href={r.href} target={r.href.startsWith("http") ? "_blank" : undefined} rel={r.href.startsWith("http") ? "noopener" : undefined} class="resource-link">
               <div class="resource-meta">
-                <span class="resource-tag">{r.tag}</span>
+                <span class="resource-tag"><span data-lang="zh">{r.tag_zh}</span><span data-lang="en">{r.tag}</span></span>
                 <span class="resource-date">{r.date}</span>
               </div>
               <h2 class="resource-title">
@@ -96,6 +95,7 @@ const works = [
     margin: var(--sp-12) 0 var(--sp-14);
     color: var(--ink);
   }
+  .resources-head h1 > span { display: block; }
   .resources-title-en {
     font-family: var(--serif);
     font-size: var(--fs-3xl);
@@ -113,6 +113,7 @@ const works = [
     font-weight: var(--fw-light);
     margin: 0;
   }
+  .resources-lede { color: var(--ink-2); margin: 0; }
 
   .resource-list {
     list-style: none;
@@ -145,6 +146,8 @@ const works = [
     margin-bottom: var(--sp-14);
   }
   .resource-tag {
+    display: inline-flex;
+    gap: var(--sp-6);
     font-family: var(--mono);
     font-size: var(--fs-2xs);
     letter-spacing: 0.12em;

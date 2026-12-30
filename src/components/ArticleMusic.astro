@@ -35,13 +35,17 @@ const { src, title, artist } = Astro.props;
     audio.volume = 0.35;
     const sync = () => {
       const playing = !audio.paused && !audio.ended;
+      const mode = document.documentElement.classList.contains("show-zh") ? "zh" : document.documentElement.classList.contains("show-en") ? "en" : "both";
+      const actionZh = playing ? "暂停音乐" : "播放音乐";
+      const actionEn = playing ? "Pause music" : "Play music";
       music.classList.toggle("is-playing", playing);
       button.setAttribute("aria-pressed", String(playing));
-      button.setAttribute("aria-label", `${playing ? "暂停音乐 / Pause music" : "播放音乐 / Play music"}: ${track}`);
+      button.setAttribute("aria-label", `${mode === "zh" ? actionZh : mode === "en" ? actionEn : `${actionZh} / ${actionEn}`}: ${track}`);
     };
     audio.addEventListener("playing", () => { error.hidden = true; sync(); });
     audio.addEventListener("pause", sync);
     audio.addEventListener("ended", sync);
+    window.addEventListener("conilab:languagechange", sync);
     audio.addEventListener("error", () => {
       audio.pause();
       error.hidden = false;

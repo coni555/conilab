@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ReadingTrack from "../../components/ReadingTrack.astro";
+import TagList from "../../components/TagList.astro";
 import { getCollection } from "astro:content";
 import { marked } from "marked";
 import { slugOf } from "../../lib/content";
@@ -68,7 +69,7 @@ const currentSlug = slugOf(note);
           <time datetime={dateStr}>{dateStr}</time>
           {(data.tags ?? []).length > 0 && <span class="dot">·</span>}
           {(data.tags ?? []).length > 0 && (
-            <span class="tags">{(data.tags ?? []).join(" · ")}</span>
+            <span class="tags"><TagList tags={data.tags ?? []} /></span>
           )}
         </div>
         <h1 class="note-titles">
@@ -99,7 +100,7 @@ const currentSlug = slugOf(note);
         {hasBoth && (
           <div class="note-flip" aria-hidden="true">
             <span class="flip-rule"></span>
-            <span class="flip-text">⊙ &nbsp; TURN IT OVER &nbsp; ⊙</span>
+            <span class="flip-text"><span data-lang="zh">⊙ &nbsp; 翻到另一面 &nbsp; ⊙</span><span data-lang="en">⊙ &nbsp; TURN IT OVER &nbsp; ⊙</span></span>
             <span class="flip-rule"></span>
           </div>
         )}
@@ -112,7 +113,7 @@ const currentSlug = slugOf(note);
       </div>
 
       <footer class="note-foot">
-        <a class="back-link" href="/notes/">← Back to notes</a>
+        <a class="back-link" href="/notes/"><span data-lang="zh">← 返回短想</span><span data-lang="en">← Back to notes</span></a>
       </footer>
     </div>
   </article>

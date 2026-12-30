@@ -20,9 +20,9 @@ const sections = [
   <section class="about">
     <div class="wrap about-grid">
       <!-- ── ASIDE: sticky TOC ── -->
-      <aside class="about-aside" aria-label="Section index">
+      <aside class="about-aside" aria-label="章节索引 / Section index" data-aria-zh="章节索引" data-aria-en="Section index">
         <div class="aside-inner">
-          <Kicker text="contents · 目录" />
+          <Kicker text="contents · 目录" textZh="目录" textEn="Contents" />
           <ol class="toc">
             {sections.map((s) => (
               <li>
@@ -36,6 +36,7 @@ const sections = [
           <div class="aside-foot">
             <p class="aside-handle">
               <span class="cjk" lang="zh">@coni</span> ·
+              <a href="https://conisumi.com" target="_blank" rel="noopener">conisumi</a> ·
               <a href="https://github.com/coni555" rel="me">github</a> ·
               <a href="/articles/rss.xml">rss</a>
             </p>
@@ -46,7 +47,7 @@ const sections = [
       <!-- ── MAIN: bilingual longform ── -->
       <article class="about-main">
         <header class="about-head">
-          <Kicker text="about · 关于" />
+          <Kicker text="about · 关于" textZh="关于" textEn="About" />
           <h1 class="about-title">
             @coni
           </h1>
@@ -57,14 +58,14 @@ const sections = [
             Own yourself. Be responsible for your <em>product</em>.
           </p>
 
-          <div class="credo" aria-label="Credo">
+          <div class="credo" aria-label="信条 / Credo" data-aria-zh="信条" data-aria-en="Credo">
             <p class="credo-line credo-doing">
               <CoinGlyph variant="ring" size="0.95em" />
-              <span>thinking · writing · exploring · creating · acting</span>
+              <span><span data-lang="zh">思考 · 写作 · 探索 · 创造 · 行动</span><span data-lang="en">thinking · writing · exploring · creating · acting</span></span>
             </p>
             <p class="credo-line credo-being">
               <CoinGlyph variant="dot" size="0.95em" />
-              <span>be curious · be reliable · be passion</span>
+              <span><span data-lang="zh">保持好奇 · 值得信赖 · 心怀热情</span><span data-lang="en">be curious · be reliable · be passionate</span></span>
             </p>
           </div>
         </header>
@@ -178,7 +179,10 @@ const sections = [
 
           <div class="prose cjk" data-lang="zh" lang="zh">
             <p>
-              <strong>conilab</strong> = coni + lab。一份个人实验簿。
+              <strong>conilab.cn</strong> 现在专注做一件事：<strong>纯个人双语博客</strong>——只安放三千字以上的长文、零散短想与书单。
+            </p>
+            <p>
+              我做过的产品（FreeGrid、语间）、成长积累年表，以及那朵随生活越开越热烈的花「堇 · Sumi」，全部独立放在主站 <a href="https://conisumi.com" target="_blank" rel="noopener">conisumi.com</a>。
             </p>
             <p>
               没有日更，没有热点，没有评论区。要回应这里的某个想法，去你自己的笔记本里写一遍。
@@ -186,7 +190,10 @@ const sections = [
           </div>
           <div class="prose" data-lang="en" lang="en">
             <p>
-              <strong>conilab</strong> = coni + lab. A personal experiment book.
+              <strong>conilab.cn</strong> now focuses on one thing: a <strong>pure bilingual personal blog</strong> — home only to long-form essays, brief notes, and books.
+            </p>
+            <p>
+              My shipped products (FreeGrid, Yujian), growth milestones, and the living flower Sumi now live at <a href="https://conisumi.com" target="_blank" rel="noopener">conisumi.com</a>.
             </p>
             <p>
               No daily posts, no trend-chasing, no comments. The way to respond to a thought here is to go write your own.
@@ -250,6 +257,7 @@ const sections = [
     color: var(--accent-front);
   }
   .toc-zh {
+    margin-inline-start: 0;
     font-family: var(--cjk-serif);
     font-size: var(--fs-md);
     color: var(--ink-2);
@@ -336,8 +344,13 @@ const sections = [
     text-transform: uppercase;
     margin: 0;
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: var(--sp-10);
+  }
+  .credo-line > span {
+    display: grid;
+    gap: var(--sp-6);
+    min-width: 0;
   }
   .credo-doing { color: var(--accent-front); }
   .credo-being { color: var(--accent-back-ink); }

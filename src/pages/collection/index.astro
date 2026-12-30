@@ -1,0 +1,297 @@
+---
+import Base from "../../layouts/Base.astro";
+import Kicker from "../../components/Kicker.astro";
+import CoinGlyph from "../../components/CoinGlyph.astro";
+import {
+  collectionCategories,
+  collectionCounts,
+  linkCollectionItems,
+  visualCollectionItems,
+} from "../../lib/collections";
+import { bookCount, books } from "../../lib/books";
+
+const totalCount = Object.values(collectionCounts).reduce((sum, count) => sum + count, 0);
+---
+
+<Base
+  title="Collection · 收藏 — conilab"
+  description="Books, images, music and corners of the web kept by Coni."
+>
+  <section class="collection">
+    <div class="wrap">
+      <header class="collection-head">
+        <Kicker text="collection · 收藏" textZh="收藏" textEn="Collection" accent />
+        <div class="title-row">
+          <h1 class="collection-title"><span class="cjk" data-lang="zh" lang="zh">留下来的，<em>再看一眼</em></span><span class="collection-title-en" data-lang="en" lang="en">Things worth <em>keeping close</em></span></h1>
+          <p class="collection-total"><strong>{totalCount}</strong> <span data-lang="zh">件收藏</span><span data-lang="en">objects kept</span></p>
+        </div>
+        <p class="collection-lede cjk" data-lang="zh" lang="zh">一些让我停下来看一会儿的东西。读过的书、喜欢的画面，以及想再次遇见的声音与网站。</p>
+        <p class="collection-lede collection-lede-en" data-lang="en" lang="en">Things that made me stop and look for a while. Books read, images noticed, and sounds and sites worth finding again.</p>
+      </header>
+
+      <nav class="category-index" aria-label="收藏分类 / Collection categories" data-aria-zh="收藏分类" data-aria-en="Collection categories">
+        <a class="category-tab is-active" href="#all" data-filter="all" aria-current="true">
+          <span class="category-roman">⊙</span>
+          <span class="category-name cjk" data-lang="zh" lang="zh">全部</span>
+          <span class="category-name category-name-en" data-lang="en" lang="en">All</span>
+          <span class="category-count">{String(totalCount).padStart(2, "0")}</span>
+        </a>
+        {collectionCategories.map((category, index) => (
+          <a
+            class="category-tab"
+            href={`#${category.id}`}
+            data-filter={category.id}
+          >
+            <span class="category-roman">{["Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "Ⅴ", "Ⅵ"][index]}</span>
+            <span class="category-name cjk" data-lang="zh" lang="zh">{category.labelZh}</span>
+            <span class="category-name category-name-en" data-lang="en" lang="en">{category.labelEn}</span>
+            <span class="category-count">{String(collectionCounts[category.id]).padStart(2, "0")}</span>
+          </a>
+        ))}
+      </nav>
+
+      <div class="collection-sections">
+        {collectionCategories.map((category, index) => {
+          const items = visualCollectionItems.filter((item) => item.category === category.id);
+          const links = linkCollectionItems.filter((item) => item.category === category.id);
+          const isBooks = category.id === "books";
+          return (
+            <section class="category-section" id={category.id} data-category={category.id} data-has-items={collectionCounts[category.id] > 0 ? "true" : "false"} hidden={collectionCounts[category.id] === 0}>
+              <header class="category-head">
+                <div class="category-marker">
+                  <CoinGlyph variant={index % 2 === 0 ? "ring" : "dot"} />
+                  <span><span data-lang="zh">{["Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "Ⅴ", "Ⅵ"][index]} · {category.labelZh}</span><span data-lang="en">{["Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "Ⅴ", "Ⅵ"][index]} · {category.labelEn}</span></span>
+                </div>
+                <h2>
+                  <span class="cjk" data-lang="zh" lang="zh">{category.labelZh}</span>
+                  <span class="category-heading-en" data-lang="en" lang="en">{category.labelEn}</span>
+                </h2>
+                <div class="category-descriptions">
+                  <p class="category-description cjk" data-lang="zh" lang="zh">{category.descriptionZh}</p>
+                  <p class="category-description category-description-en" data-lang="en" lang="en">{category.descriptionEn}</p>
+                </div>
+                <span class="section-count"><span data-lang="zh">{collectionCounts[category.id]} 件</span><span data-lang="en">{collectionCounts[category.id]} {collectionCounts[category.id] === 1 ? "item" : "items"}</span></span>
+              </header>
+
+              {isBooks ? (
+                <a class="books-entry" href="/books/">
+                  <span class="books-number">{bookCount}</span>
+                  <span class="books-copy">
+                    <strong class="cjk" data-lang="zh" lang="zh">从夯到拉：读过的书</strong>
+                    <strong data-lang="en" lang="en">From bangers to duds</strong>
+                    <small class="cjk" data-lang="zh" lang="zh">翻翻我的书架，查看完整书单、评级与短评。</small>
+                    <small data-lang="en" lang="en">Browse the complete shelf, tiers and short reviews.</small>
+                  </span>
+                  <span class="book-spines" aria-hidden="true">
+                    {books.slice(0, 5).map((book) => book.cover && <img src={book.cover} alt="" loading="lazy" />)}
+                  </span>
+                  <span class="entry-arrow" aria-hidden="true">→</span>
+                </a>
+              ) : items.length > 0 ? (
+                <div class="visual-grid">
+                  {items.map((item) => (
+                    <article class="visual-item">
+                      <button class="image-open" type="button" data-dialog={`dialog-${item.id}`} aria-label={`打开大图：${item.titleZh} / Open image: ${item.titleEn}`} data-aria-zh={`打开大图：${item.titleZh}`} data-aria-en={`Open image: ${item.titleEn}`}>
+                        <img src={item.image} width={item.width} height={item.height} alt={`${item.descriptionZh} / ${item.descriptionEn}`} data-alt-zh={item.descriptionZh} data-alt-en={item.descriptionEn} loading="lazy" />
+                        <span class="view-label"><span aria-hidden="true">↗</span> <span data-lang="zh">查看大图</span><span data-lang="en">View full size</span></span>
+                      </button>
+                      <div class="visual-caption">
+                        <div>
+                          <h3 class="cjk" data-lang="zh" lang="zh">{item.titleZh}</h3>
+                          <h3 class="visual-title-en" data-lang="en" lang="en">{item.titleEn}</h3>
+                          <p class="cjk" data-lang="zh" lang="zh">{item.descriptionZh}</p>
+                          <p data-lang="en" lang="en">{item.descriptionEn}</p>
+                        </div>
+                        <span class="source"><span data-lang="zh" lang="zh">{item.sourceZh}</span><span data-lang="en" lang="en">{item.sourceEn}</span></span>
+                      </div>
+                      <dialog class="image-dialog" id={`dialog-${item.id}`} aria-label={`${item.titleZh} / ${item.titleEn}`} data-aria-zh={item.titleZh} data-aria-en={item.titleEn}>
+                        <div class="dialog-frame">
+                          <button class="dialog-close" type="button" aria-label="关闭大图 / Close image" data-aria-zh="关闭大图" data-aria-en="Close image">×</button>
+                          <img src={item.image} width={item.width} height={item.height} alt={`${item.descriptionZh} / ${item.descriptionEn}`} data-alt-zh={item.descriptionZh} data-alt-en={item.descriptionEn} />
+                          <p><span class="cjk" data-lang="zh" lang="zh">{item.titleZh} · {item.sourceZh}</span><span data-lang="en" lang="en">{item.titleEn} · {item.sourceEn}</span></p>
+                        </div>
+                      </dialog>
+                    </article>
+                  ))}
+                </div>
+              ) : links.length > 0 ? (
+                <ul class="link-list">
+                  {links.map((item) => (
+                    <li>
+                      <a class={`link-item ${item.image ? "has-image" : ""}`} href={item.url} target="_blank" rel="noopener">
+                        {item.image && <img src={item.image} alt="" loading="lazy" />}
+                        <span class="link-copy">
+                          <strong class="cjk" data-lang="zh" lang="zh">{item.titleZh}</strong>
+                          <strong data-lang="en" lang="en">{item.titleEn}</strong>
+                          <small class="cjk" data-lang="zh" lang="zh">{item.descriptionZh}</small>
+                          <small data-lang="en" lang="en">{item.descriptionEn}</small>
+                          <span class="link-url">{new URL(item.url).hostname}</span>
+                        </span>
+                        <span class="entry-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div class="empty-state">
+                  <span aria-hidden="true">—</span>
+                  <p class="cjk" data-lang="zh" lang="zh">这里还没有收藏。</p>
+                  <p data-lang="en" lang="en">Nothing kept here yet.</p>
+                </div>
+              )}
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const filterLinks = document.querySelectorAll<HTMLAnchorElement>("[data-filter]");
+  const categorySections = document.querySelectorAll<HTMLElement>("[data-category]");
+  const applyFilter = (filter: string, updateHash = false) => {
+    categorySections.forEach((section) => {
+      const category = section.dataset.category || "";
+      const hasItems = section.dataset.hasItems === "true";
+      section.hidden = filter === "all" ? !hasItems : category !== filter;
+    });
+    filterLinks.forEach((link) => {
+      const active = link.dataset.filter === filter;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+    if (updateHash) history.replaceState(null, "", filter === "all" ? "#all" : `#${filter}`);
+  };
+  filterLinks.forEach((link) => link.addEventListener("click", (event) => {
+    event.preventDefault();
+    applyFilter(link.dataset.filter || "all", true);
+  }));
+  const initialFilter = location.hash.slice(1);
+  applyFilter(initialFilter && document.querySelector(`[data-category="${CSS.escape(initialFilter)}"]`) ? initialFilter : "all");
+
+  document.querySelectorAll<HTMLButtonElement>(".image-open").forEach((button) => {
+    const dialog = document.getElementById(button.dataset.dialog || "") as HTMLDialogElement | null;
+    if (!dialog) return;
+    const close = dialog.querySelector<HTMLButtonElement>(".dialog-close");
+    button.addEventListener("click", () => dialog.showModal());
+    close?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => button.focus());
+  });
+</script>
+
+<style>
+  .collection { padding: var(--sp-44) 0 var(--sp-96); }
+  .collection-head { border-bottom: var(--sp-hairline) solid var(--rule); padding-bottom: var(--sp-32); }
+  .title-row { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--sp-24); margin-top: var(--sp-12); }
+  .collection-title { font-family: var(--cjk-serif); font-size: clamp(var(--fs-5xl), 5vw, var(--fs-hero)); font-weight: var(--fw-medium); line-height: var(--lh-title-loose); }
+  .collection-title > span { display: block; }
+  :global(html.show-both) .collection-title > span + span { margin-top: var(--sp-16); }
+  .collection-title-en { font-family: var(--serif); font-weight: var(--fw-light); }
+  .collection-total { grid-column: 2; grid-row: 1 / span 2; font-family: var(--mono); font-size: var(--fs-2xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 var(--sp-8); writing-mode: vertical-rl; }
+  .collection-total strong { color: var(--accent-front); font-family: var(--serif); font-size: var(--fs-4xl); font-style: italic; font-weight: var(--fw-light); letter-spacing: 0; }
+  .collection-lede { font-family: var(--cjk-serif); color: var(--ink-2); margin: var(--sp-16) 0 0; }
+  .collection-lede-en { font-family: var(--serif); font-style: italic; color: var(--ink-3); }
+  .category-index { display: grid; grid-template-columns: repeat(7, 1fr); border-bottom: var(--sp-hairline) solid var(--rule); }
+  .category-tab { min-width: 0; display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: var(--sp-8); padding: var(--sp-18) var(--sp-12); border-left: var(--sp-hairline) solid var(--rule); color: var(--ink-2); }
+  .category-tab:first-child { border-left: 0; }
+  .category-tab:hover, .category-tab:focus-visible { background: color-mix(in oklch, var(--accent-front) 5%, var(--paper)); color: var(--accent-front-ink); }
+  .category-tab.is-active { color: var(--accent-front-ink); background: color-mix(in oklch, var(--accent-front) 5%, var(--paper)); }
+  .category-roman, .category-count { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--ink-3); }
+  .category-name { font-family: var(--cjk-serif); font-size: var(--fs-md); }
+  .category-name-en { font-family: var(--serif); font-style: italic; }
+  .category-section { scroll-margin-top: var(--sp-96); padding: var(--sp-64) 0 var(--sp-28); border-bottom: var(--sp-hairline) solid var(--rule); }
+  .category-head { display: grid; grid-template-columns: minmax(var(--measure-aside), 1fr) 2fr auto; grid-template-areas: "marker marker count" "title desc count"; gap: var(--sp-10) var(--sp-40); align-items: end; margin-bottom: var(--sp-26); }
+  .category-marker { grid-area: marker; display: flex; align-items: center; gap: var(--sp-8); font-family: var(--mono); font-size: var(--fs-2xs); letter-spacing: 0.14em; color: var(--accent-front); text-transform: uppercase; }
+  .category-head h2 { grid-area: title; font-size: var(--fs-7xl); }
+  .category-head h2 > span { display: block; }
+  .category-heading-en { font-style: italic; font-weight: var(--fw-light); }
+  .category-descriptions { grid-area: desc; }
+  .category-description { margin: 0 0 var(--sp-4); color: var(--ink-3); font-size: var(--fs-md); }
+  .category-description-en { font-family: var(--serif); font-style: italic; }
+  .section-count { grid-area: count; font-family: var(--mono); font-size: var(--fs-2xs); letter-spacing: 0.1em; color: var(--ink-3); text-transform: uppercase; }
+  .visual-grid { display: grid; }
+  .visual-item { display: grid; grid-template-columns: minmax(0, 2fr) minmax(var(--measure-card), 1fr); border-top: var(--sp-hairline) solid var(--rule); }
+  .image-open { position: relative; padding: 0; border: 0; background: var(--paper-2); cursor: zoom-in; overflow: hidden; aspect-ratio: 16 / 9; }
+  .image-open img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .image-open:hover img, .image-open:focus-visible img { transform: scale(1.015); }
+  .image-open:focus-visible { outline: var(--sp-2) solid var(--accent-front); outline-offset: var(--sp-4); }
+  .view-label { position: absolute; right: var(--sp-14); bottom: var(--sp-12); padding: var(--sp-4) var(--sp-10); background: color-mix(in oklch, var(--paper) 88%, transparent); border: var(--sp-hairline) solid var(--rule); border-radius: var(--rad-pill); color: var(--ink-2); font-family: var(--mono); font-size: var(--fs-2xs); letter-spacing: 0.08em; text-transform: uppercase; }
+  .visual-caption { padding: var(--sp-24); border-left: var(--sp-hairline) solid var(--rule); display: flex; flex-direction: column; justify-content: space-between; gap: var(--sp-28); }
+  .visual-caption h3 { font-family: var(--cjk-serif); font-size: var(--fs-2xl); font-weight: var(--fw-medium); margin-bottom: var(--sp-10); }
+  .visual-caption .visual-title-en { font-family: var(--serif); font-style: italic; font-weight: var(--fw-light); }
+  .visual-caption p { color: var(--ink-2); font-size: var(--fs-sm); margin: 0 0 var(--sp-8); }
+  .source { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-10); font-family: var(--mono); font-size: var(--fs-2xs); letter-spacing: 0.08em; color: var(--ink-3); text-transform: uppercase; }
+  .books-entry { display: grid; grid-template-columns: auto 1fr auto auto; gap: var(--sp-24); align-items: center; border-top: var(--sp-hairline) solid var(--rule); padding: var(--sp-24) 0; }
+  .books-entry:hover .entry-arrow { color: var(--accent-front); transform: translateX(var(--sp-4)); }
+  .books-number { font-family: var(--serif); font-size: var(--fs-hero); font-style: italic; font-weight: var(--fw-light); color: var(--accent-back); line-height: 1; }
+  .books-copy { display: flex; flex-direction: column; gap: var(--sp-4); }
+  .books-copy strong { font-family: var(--serif); font-size: var(--fs-2xl); font-weight: var(--fw-medium); }
+  .books-copy strong.cjk { font-family: var(--cjk-serif); }
+  .books-copy small { color: var(--ink-3); }
+  .book-spines { display: flex; align-items: end; }
+  .book-spines img { width: var(--sp-36); height: var(--sp-52); object-fit: cover; border: var(--sp-hairline) solid var(--paper); margin-left: calc(var(--sp-8) * -1); }
+  .entry-arrow { font-size: var(--fs-3xl); color: var(--ink-3); transition: color var(--dur-quick), transform var(--dur-quick); }
+  .link-list { list-style: none; margin: 0; padding: 0; border-top: var(--sp-hairline) solid var(--rule); }
+  .link-list li { border-bottom: var(--sp-hairline) solid var(--rule-soft); }
+  .link-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-18); align-items: center; padding: var(--sp-18) 0; }
+  .link-item.has-image { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .link-item > img { width: var(--sp-64); aspect-ratio: 1; object-fit: cover; }
+  .link-copy { display: flex; min-width: 0; flex-direction: column; gap: var(--sp-3); overflow-wrap: anywhere; }
+  .link-copy strong { font-family: var(--serif); font-size: var(--fs-xl); font-weight: var(--fw-medium); }
+  .link-copy strong.cjk { font-family: var(--cjk-serif); }
+  .link-copy small { color: var(--ink-3); }
+  .link-url { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--accent-front); letter-spacing: 0.06em; }
+  .link-item:hover .entry-arrow { color: var(--accent-front); transform: translateX(var(--sp-4)); }
+  .empty-state { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-6) var(--sp-14); border-top: var(--sp-hairline) solid var(--rule); padding: var(--sp-22) 0; color: var(--ink-3); }
+  .empty-state p { margin: 0; font-size: var(--fs-sm); }
+  .image-dialog { width: min(94vw, var(--maxw)); max-width: none; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: visible; }
+  .image-dialog::backdrop { background: color-mix(in oklch, var(--ink) 82%, transparent); }
+  .dialog-frame { position: relative; background: var(--paper); border: var(--sp-hairline) solid var(--rule); padding: var(--sp-12); }
+  .dialog-frame img { width: 100%; height: auto; max-height: 84vh; object-fit: contain; }
+  .dialog-frame p { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-10); margin: var(--sp-10) var(--sp-4) 0; font-family: var(--mono); font-size: var(--fs-2xs); letter-spacing: 0.08em; color: var(--ink-3); }
+  .dialog-close { position: absolute; right: var(--sp-18); top: var(--sp-18); z-index: 1; width: var(--sp-36); height: var(--sp-36); border: var(--sp-hairline) solid var(--rule); border-radius: var(--rad-pill); background: color-mix(in oklch, var(--paper) 90%, transparent); color: var(--ink); font-size: var(--fs-2xl); cursor: pointer; }
+  @media (max-width: 900px) { .category-index { grid-template-columns: repeat(3, 1fr); } .category-tab:nth-child(4) { border-left: 0; } }
+  @media (max-width: 720px) {
+    .collection { padding-top: var(--sp-32); }
+    .collection-total { display: none; }
+    .title-row { grid-template-columns: 1fr; }
+    .category-index { grid-template-columns: repeat(2, 1fr); }
+    .category-tab:nth-child(odd) { border-left: 0; }
+    .category-tab {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        "roman zh count"
+        "roman en count";
+      column-gap: var(--sp-8);
+      row-gap: var(--sp-2);
+    }
+    .category-tab .category-roman { grid-area: roman; }
+    .category-tab .category-name:not(.category-name-en) { grid-area: zh; white-space: nowrap; }
+    .category-tab .category-name-en { grid-area: en; min-width: 0; overflow-wrap: anywhere; }
+    .category-tab .category-count { grid-area: count; justify-self: end; }
+    :global(html.show-zh) .category-tab,
+    :global(html.show-en) .category-tab {
+      grid-template-rows: auto;
+      grid-template-areas: "roman name count";
+      row-gap: 0;
+    }
+    :global(html.show-zh) .category-tab .category-name:not(.category-name-en),
+    :global(html.show-en) .category-tab .category-name-en { grid-area: name; }
+    .category-head { grid-template-columns: 1fr auto; grid-template-areas: "marker count" "title count" "desc desc"; gap: var(--sp-8) var(--sp-16); }
+    .category-head h2 { font-size: var(--fs-5xl); }
+    .visual-item { grid-template-columns: 1fr; }
+    .visual-caption { border-left: 0; border-top: var(--sp-hairline) solid var(--rule); padding: var(--sp-18) 0; }
+    .books-number { font-size: var(--fs-9xl); }
+    .books-entry { grid-template-columns: auto 1fr auto; gap: var(--sp-16); }
+    .book-spines { display: none; }
+    .dialog-frame { padding: var(--sp-6); }
+    .dialog-close { right: var(--sp-10); top: var(--sp-10); }
+  }
+  @media (prefers-reduced-motion: reduce) { .image-open img { transition: none; } }
+</style>

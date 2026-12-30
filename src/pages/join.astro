@@ -19,7 +19,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? "0x4AAAAAAD
            Header — kicker + bilingual pitch
            ============================================================ -->
       <header class="join-head">
-        <Kicker text="Join · 加入" accent />
+        <Kicker text="Join · 加入" textZh="加入" textEn="Join" accent />
 
         <div class="join-pitch">
           <h1 class="join-titles">
@@ -51,7 +51,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? "0x4AAAAAAD
         <p class="form-error" id="form-error" hidden role="alert"></p>
         <div class="card-head">
           <CoinGlyph variant="ring" />
-          <span class="card-head-tag">Email · 邮箱订阅</span>
+          <span class="card-head-tag"><span data-lang="zh">邮箱订阅</span><span data-lang="en">Email subscription</span></span>
           <CoinGlyph variant="ring" />
         </div>
 
@@ -143,13 +143,13 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? "0x4AAAAAAD
            ============================================================ -->
       <footer class="join-foot">
         <dl class="join-meta">
-          <dt>Cadence</dt>
+          <dt><span data-lang="zh">频率</span><span data-lang="en">Cadence</span></dt>
           <dd><span data-lang="zh">不定期，只发写完整的</span><span data-lang="en">no schedule — only finished pieces</span></dd>
 
-          <dt>Privacy</dt>
+          <dt><span data-lang="zh">隐私</span><span data-lang="en">Privacy</span></dt>
           <dd><span data-lang="zh">不追踪、不卖、不广告</span><span data-lang="en">no tracking, no selling, no ads</span></dd>
 
-          <dt>Exit</dt>
+          <dt><span data-lang="zh">退出</span><span data-lang="en">Exit</span></dt>
           <dd><span data-lang="zh">每封邮件底部都有退订</span><span data-lang="en">unsubscribe link at the bottom of every email</span></dd>
         </dl>
       </footer>
@@ -192,6 +192,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? "0x4AAAAAAD
     }
     setState("error");
   };
+  let activeError: { zh: string; en: string } | null = null;
 
   // Turnstile 全局对象（api.js 异步注入）
   const turnstile = () =>
@@ -202,13 +203,22 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? "0x4AAAAAAD
   };
   const currentLang = () =>
     document.documentElement.classList.contains("show-en") ? "en" : "zh";
+  const uiMode = () => document.documentElement.classList.contains("show-zh") ? "zh" : document.documentElement.classList.contains("show-en") ? "en" : "both";
+  const localizedMessage = (zh: string, en: string) => uiMode() === "zh" ? zh : uiMode() === "en" ? en : `${zh} ${en}`;
+  const showLocalizedError = (zh: string, en: string) => {
+    activeError = { zh, en };
+    showError(localizedMessage(zh, en));
+  };
+  window.addEventListener("conilab:languagechange", () => {
+    if (activeError && errorEl && !errorEl.hidden) errorEl.textContent = localizedMessage(activeError.zh, activeError.en);
+  });
 
   // 处理从 /api/confirm、/api/unsubscribe 重定向回来的状态
   const params = new URLSearchParams(window.location.search);
   if (params.get("confirmed") === "true") showSuccess("confirmed");
   else if (params.get("unsubscribed") === "true") showSuccess("unsubscribed");
   else if (params.get("error"))
-    showError("链接无效或已过期，请重新订阅。 Link invalid or expired — please subscribe again.");
+    showLocalizedError("链接无效或已过期，请重新订阅。", "Link invalid or expired — please subscribe again.");
 
   // 重新输入时清掉校验错误
   emailInput?.addEventListener("input", () => {
@@ -231,7 +241,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? "0x4AAAAAAD
     }
     const token = getTurnstileToken();
     if (!token) {
-      showError("请先完成人机验证。 Please complete the verification.");
+      showLocalizedError("请先完成人机验证。", "Please complete the verification.");
       return;
     }
     emailInput.removeAttribute("aria-invalid");
@@ -247,14 +257,13 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? "0x4AAAAAAD
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { error?: string };
-        const msg =
-          data.error === "turnstile_failed"
-            ? "人机验证未通过，请重试。 Verification failed — please try again."
-            : data.error === "invalid_email"
-              ? "请输入有效的邮箱地址。 Please enter a valid email."
-              : "出了点问题，请稍后再试。 Something went wrong — please try again.";
+        const errorMessage = data.error === "turnstile_failed"
+          ? ["人机验证未通过，请重试。", "Verification failed — please try again."]
+          : data.error === "invalid_email"
+            ? ["请输入有效的邮箱地址。", "Please enter a valid email."]
+            : ["出了点问题，请稍后再试。", "Something went wrong — please try again."];
         turnstile()?.reset?.();
-        showError(msg);
+        showLocalizedError(errorMessage[0], errorMessage[1]);
         return;
       }
       const data = (await res.json().catch(() => ({}))) as { mode?: string };
@@ -405,6 +414,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? "0x4AAAAAAD
     color: var(--ink-3);
   }
   .card-head-tag {
+    display: inline-flex;
+    gap: var(--sp-6);
     font-family: var(--mono);
     font-size: var(--fs-2xs);
     letter-spacing: 0.16em;

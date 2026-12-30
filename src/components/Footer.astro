@@ -13,29 +13,32 @@ const year = new Date().getFullYear();
           <em>·</em>
         </div>
         <p class="footer-blurb">
-          thinking · writing · exploring · creating · acting<br />
-          <em>be curious · be reliable · be passion</em>
+          <span data-lang="zh" lang="zh">思考 · 写作 · 探索 · 创造 · 行动<br /><em>保持好奇 · 值得信赖 · 心怀热情</em></span>
+          <span data-lang="en" lang="en">thinking · writing · exploring · creating · acting<br /><em>be curious · be reliable · be passionate</em></span>
         </p>
       </div>
       <div>
-        <h4><CoinGlyph variant="ring" />Read</h4>
+        <h4><CoinGlyph variant="ring" /><span data-lang="zh">阅读</span><span data-lang="en">Read</span></h4>
         <ul>
-          <li><a href="/articles">Articles</a></li>
-          <li><a href="/notes">Notes</a></li>
+          <li><a href="/articles"><span data-lang="zh">文章</span><span data-lang="en">Articles</span></a></li>
+          <li><a href="/notes"><span data-lang="zh">短想</span><span data-lang="en">Notes</span></a></li>
+          <li><a href="/books"><span data-lang="zh">书单</span><span data-lang="en">Books</span></a></li>
+          <li><a href="/library"><span data-lang="zh">阅读库</span><span data-lang="en">Library</span></a></li>
           <li><a href="/articles/rss.xml">RSS</a></li>
         </ul>
       </div>
       <div>
-        <h4><CoinGlyph variant="ring" />Elsewhere</h4>
+        <h4><CoinGlyph variant="ring" /><span data-lang="zh">其他</span><span data-lang="en">Elsewhere</span></h4>
         <ul>
-          <li><a href="/about">About</a></li>
+          <li><a href="/about"><span data-lang="zh">关于</span><span data-lang="en">About</span></a></li>
+          <li><a href="https://conisumi.com" target="_blank" rel="noopener"><span data-lang="zh">主站 · conisumi ↗</span><span data-lang="en">conisumi.com ↗</span></a></li>
           <li><a href="https://github.com/coni555" rel="me">GitHub</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© {year} conilab</span>
-      <span>conilab.cn — a notebook with two faces</span>
+      <span><span data-lang="zh">conilab.cn — 个人双语博客</span><span data-lang="en">conilab.cn — a bilingual personal blog</span></span>
     </div>
   </div>
 </footer>
@@ -54,7 +57,8 @@ const year = new Date().getFullYear();
     margin-bottom: var(--sp-44);
   }
   @media (max-width: 720px) {
-    .footer-grid { grid-template-columns: 1fr; gap: var(--sp-28); }
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-28); }
+    .footer-grid > div:first-child { grid-column: 1 / -1; }
   }
   .footer-mark {
     font-family: var(--serif);
@@ -84,6 +88,11 @@ const year = new Date().getFullYear();
     max-width: 52ch;
     margin: 0;
   }
+  .footer-blurb > span { display: block; }
+  .footer-blurb > span + span { margin-top: var(--sp-12); }
+  .footer-blurb [data-lang="zh"] { font-family: var(--cjk-serif); }
+  .footer-blurb [data-lang="zh"] em { font-style: normal; }
+  .footer h4, .footer a, .footer-bottom > span:last-child { gap: var(--sp-6); }
   .footer-blurb em {
     font-style: italic;
     color: var(--accent-back-ink);
@@ -111,6 +120,8 @@ const year = new Date().getFullYear();
     font-size: var(--fs-sm);
   }
   .footer a {
+    display: inline-flex;
+    gap: var(--sp-6);
     color: var(--ink-2);
     border-bottom: var(--sp-hairline) solid transparent;
     transition: color var(--dur-quick), border-color var(--dur-quick);
@@ -119,6 +130,8 @@ const year = new Date().getFullYear();
     color: var(--accent-front-ink);
     border-bottom-color: var(--accent-front);
   }
+  .footer a > span[data-lang] + span[data-lang] { margin-inline-start: 0; }
+  .footer-bottom > span:last-child { display: grid; gap: var(--sp-4); text-align: right; }
   .footer-bottom {
     display: flex;
     justify-content: space-between;
@@ -133,5 +146,6 @@ const year = new Date().getFullYear();
   }
   @media (max-width: 720px) {
     .footer-bottom { flex-direction: column; gap: var(--sp-8); }
+    .footer-bottom > span:last-child { text-align: left; }
   }
 </style>

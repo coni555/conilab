@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import { getCollection } from "astro:content";
 import Kicker from "../../components/Kicker.astro";
 import { slugOf, fmtDate } from "../../lib/content";
+import TagList from "../../components/TagList.astro";
 
 const all = await getCollection("notes");
 const notes = all
@@ -23,10 +24,8 @@ const notes = all
   <section class="almanac">
     <div class="wrap">
       <header class="almanac-head">
-        <Kicker text="notes · 短想登记簿" />
-        <h1 class="almanac-title">
-          The margins — <em>kept brief</em>
-        </h1>
+        <Kicker text="notes · 短想登记簿" textZh="短想登记簿" textEn="Notes registry" />
+        <h1 class="almanac-title"><span data-lang="zh" class="cjk">页边——<em>短一点，留下来</em></span><span data-lang="en">The margins — <em>kept brief</em></span></h1>
         <p class="almanac-lede cjk" data-lang="zh" lang="zh">
           硬币的另一面：<em>三言两语</em>就能说完的短想——书摘、灵感闪过、一句话观察。
         </p>
@@ -35,10 +34,10 @@ const notes = all
           half-thoughts, one-line observations.
         </p>
         <dl class="almanac-meta">
-          <dt>Total</dt><dd>{notes.length} entr{notes.length === 1 ? "y" : "ies"}</dd>
-          <dt>Length</dt><dd>brief — by design</dd>
-          <dt>Cadence</dt><dd>whenever something lands</dd>
-          <dt>Languages</dt><dd>whichever it lands in</dd>
+          <dt><span data-lang="zh">总数</span><span data-lang="en">Total</span></dt><dd><span data-lang="zh">{notes.length} 条</span><span data-lang="en">{notes.length} entr{notes.length === 1 ? "y" : "ies"}</span></dd>
+          <dt><span data-lang="zh">篇幅</span><span data-lang="en">Length</span></dt><dd><span data-lang="zh">有意保持简短</span><span data-lang="en">brief — by design</span></dd>
+          <dt><span data-lang="zh">频率</span><span data-lang="en">Cadence</span></dt><dd><span data-lang="zh">想到就记</span><span data-lang="en">whenever something lands</span></dd>
+          <dt><span data-lang="zh">语言</span><span data-lang="en">Languages</span></dt><dd><span data-lang="zh">想到时用哪一种就哪一种</span><span data-lang="en">whichever it lands in</span></dd>
         </dl>
       </header>
 
@@ -62,7 +61,7 @@ const notes = all
                   )}
                 </span>
                 <span class="entry-tags">
-                  {(n.data.tags ?? []).slice(0, 3).join(" · ")}
+                  <TagList tags={(n.data.tags ?? []).slice(0, 3)} />
                 </span>
                 <span class="entry-arrow" aria-hidden="true">→</span>
               </a>
@@ -83,13 +82,30 @@ const notes = all
     margin-bottom: var(--sp-44);
   }
   .almanac-title {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-12);
     font-family: var(--serif);
     font-size: clamp(var(--fs-7xl), 4vw, 48px);
-    line-height: 1.1;
+    line-height: var(--lh-condensed);
     margin: var(--sp-12) 0 var(--sp-18);
     color: var(--ink);
     font-weight: var(--fw-medium);
     letter-spacing: -0.01em;
+  }
+  .almanac-title > span { display: block; text-wrap: balance; }
+  :global(html.show-both) .almanac-title > [data-lang="en"] {
+    font-size: var(--fs-5xl);
+    font-weight: var(--fw-normal);
+    color: var(--ink-2);
+  }
+  .almanac-title [data-lang="zh"] :global(em) {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  @media (max-width: 720px) {
+    .almanac-title { font-size: var(--fs-6xl); }
+    :global(html.show-both) .almanac-title > [data-lang="en"] { font-size: var(--fs-3xl); }
   }
   .almanac-title :global(em) {
     font-style: italic;
@@ -131,14 +147,21 @@ const notes = all
 
   .almanac-meta {
     display: grid;
-    grid-template-columns: max-content 1fr;
+    grid-template-columns: max-content minmax(0, 1fr);
     column-gap: var(--sp-22);
-    row-gap: var(--sp-6);
+    row-gap: var(--sp-12);
     font-family: var(--mono);
     font-size: var(--fs-2xs);
     margin: 0;
-    max-width: 380px;
+    max-width: 60ch;
   }
+  .almanac-meta dt, .almanac-meta dd {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-4);
+  }
+  .almanac-meta [data-lang] { margin-left: 0; }
+  .almanac-meta dd [data-lang="en"] { color: var(--ink-3); }
   .almanac-meta dt {
     text-transform: uppercase;
     letter-spacing: 0.14em;
@@ -183,8 +206,9 @@ const notes = all
     .entry-link {
       grid-template-columns: max-content 1fr max-content;
       grid-template-areas:
-        "date tags arrow"
-        "title title title";
+        "date date arrow"
+        "title title title"
+        "tags tags tags";
       row-gap: var(--sp-8);
       padding: var(--sp-18) 0;
     }
@@ -224,6 +248,10 @@ const notes = all
   }
 
   .entry-tags {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--sp-4);
     font-family: var(--mono);
     font-size: var(--fs-2xs);
     letter-spacing: 0.1em;
@@ -232,8 +260,10 @@ const notes = all
     text-align: right;
   }
   @media (max-width: 720px) {
-    .entry-tags { text-align: left; }
+    .entry-tags { align-items: flex-start; text-align: left; }
   }
+
+  .entry-tags > :global(span[data-lang]) { display: block; }
 
   .entry-arrow {
     font-family: var(--serif);
